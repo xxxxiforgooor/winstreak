@@ -14,7 +14,7 @@ export function Navbar() {
 
   useEffect(() => setMounted(true), []);
 
-  if (pathname === "/" && !isAuthenticated) {
+  if (pathname === "/panel" && !isAuthenticated) {
     return null;
   }
 

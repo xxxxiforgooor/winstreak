@@ -9,8 +9,8 @@ export function AppChrome({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const { isAuthenticated } = useSession();
 
-  // Login and dashboard share `/`; hide chrome until authenticated
-  const showChrome = isAuthenticated && pathname === "/";
+  // Login and dashboard share `/panel`; hide chrome until authenticated
+  const showChrome = isAuthenticated && pathname === "/panel";
 
   return (
     <>
