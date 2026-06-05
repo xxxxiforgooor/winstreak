@@ -348,14 +348,14 @@ export default function Home() {
           {/* right: copy */}
           <div className="order-1 space-y-8 md:order-2">
             <div className="inline-flex items-center gap-2 rounded-full border border-white/[0.06] bg-white/[0.02] px-4 py-1.5 backdrop-blur-md">
-              <span className="h-1 w-1 rounded-full bg-sky-400 shadow-[0_0_6px_rgba(56,189,248,0.8)]" />
+              <span className="h-1 w-1 rounded-full bg-[#5258C3] shadow-[0_0_6px_rgba(82,88,195,0.8)]" />
               <span className="text-[10px] font-medium tracking-wider text-white/60">
                 Create a ticket on our{" "}
                 <a
                   href={DISCORD_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-sky-400 transition-colors hover:text-sky-300"
+                  className="text-[#5258C3] transition-colors hover:text-[#5258C3]/80"
                 >
                   Discord server
                 </a>{" "}
@@ -375,7 +375,7 @@ export default function Home() {
                 Cheats at the{" "}
               </span>
               <span className="bg-gradient-to-r from-red-500 via-red-600 to-red-500 bg-clip-text text-transparent drop-shadow-[0_0_30px_rgba(220,38,38,0.4)]">
-                lowest prices
+                best prices
               </span>
               <span className="bg-gradient-to-b from-white/70 to-neutral-600 bg-clip-text text-transparent">
                 .
