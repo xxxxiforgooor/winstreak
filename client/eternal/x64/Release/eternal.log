@@ -1,0 +1,154 @@
+﻿  main.cpp
+C:\Users\arda\Desktop\orion\eternal\driver\driver_loader.h(97,18): warning C4267: 'bağımsız değişken': 'size_t' - 'DWORD' dönüşümü; veri kaybı olabilir
+  ('main.cpp' kaynak dosyası derleniyor)
+  
+C:\Users\arda\Desktop\orion\eternal\driver\controller.h(43,10): warning C4305: 'bağımsız değişken': '__int64' iken 'unsigned int' olarak kesildi
+  ('main.cpp' kaynak dosyası derleniyor)
+  
+C:\Users\arda\Desktop\orion\eternal\driver\controller.h(43,10): warning C4309: 'bağımsız değişken': sabit değer kesildi
+  ('main.cpp' kaynak dosyası derleniyor)
+  
+C:\Users\arda\Desktop\orion\eternal\driver\controller.h(53,12): warning C4305: 'bağımsız değişken': '__int64' iken 'unsigned int' olarak kesildi
+  ('main.cpp' kaynak dosyası derleniyor)
+  
+C:\Users\arda\Desktop\orion\eternal\driver\controller.h(53,12): warning C4309: 'bağımsız değişken': sabit değer kesildi
+  ('main.cpp' kaynak dosyası derleniyor)
+  
+C:\Users\arda\Desktop\orion\eternal\driver\controller.h(56,12): warning C4305: 'bağımsız değişken': '__int64' iken 'unsigned int' olarak kesildi
+  ('main.cpp' kaynak dosyası derleniyor)
+  
+C:\Users\arda\Desktop\orion\eternal\driver\controller.h(56,12): warning C4309: 'bağımsız değişken': sabit değer kesildi
+  ('main.cpp' kaynak dosyası derleniyor)
+  
+C:\Users\arda\Desktop\orion\eternal\bot\config.h(57,9): warning C4305: 'bağımsız değişken': '__int64' iken 'unsigned int' olarak kesildi
+  ('main.cpp' kaynak dosyası derleniyor)
+  
+C:\Users\arda\Desktop\orion\eternal\bot\config.h(57,9): warning C4309: 'bağımsız değişken': sabit değer kesildi
+  ('main.cpp' kaynak dosyası derleniyor)
+  
+C:\Users\arda\Desktop\orion\eternal\bot\bot.h(52,15): warning C4244: 'başlatılıyor': 'float' - 'int' dönüşümü; veri kaybı olabilir
+  ('main.cpp' kaynak dosyası derleniyor)
+  
+C:\Users\arda\Desktop\orion\eternal\bot\bot.h(53,15): warning C4244: 'başlatılıyor': 'float' - 'int' dönüşümü; veri kaybı olabilir
+  ('main.cpp' kaynak dosyası derleniyor)
+  
+C:\Users\arda\Desktop\orion\eternal\bot\bot.h(72,23): warning C4244: 'başlatılıyor': 'float' - 'int' dönüşümü; veri kaybı olabilir
+  ('main.cpp' kaynak dosyası derleniyor)
+  
+C:\Users\arda\Desktop\orion\eternal\bot\bot.h(73,23): warning C4244: 'başlatılıyor': 'float' - 'int' dönüşümü; veri kaybı olabilir
+  ('main.cpp' kaynak dosyası derleniyor)
+  
+C:\Users\arda\Desktop\orion\eternal\bot\bot.h(140,27): warning C4305: 'bağımsız değişken': '__int64' iken 'unsigned int' olarak kesildi
+  ('main.cpp' kaynak dosyası derleniyor)
+  
+C:\Users\arda\Desktop\orion\eternal\bot\bot.h(140,27): warning C4309: 'bağımsız değişken': sabit değer kesildi
+  ('main.cpp' kaynak dosyası derleniyor)
+  
+C:\Users\arda\Desktop\orion\eternal\bot\bot.h(169,35): warning C4244: 'başlatılıyor': 'float' - 'int' dönüşümü; veri kaybı olabilir
+  ('main.cpp' kaynak dosyası derleniyor)
+  
+C:\Users\arda\Desktop\orion\eternal\bot\bot.h(170,35): warning C4244: 'başlatılıyor': 'float' - 'int' dönüşümü; veri kaybı olabilir
+  ('main.cpp' kaynak dosyası derleniyor)
+  
+C:\Users\arda\Desktop\orion\eternal\overlay\menu.h(289,31): warning C4305: 'bağımsız değişken': '__int64' iken 'unsigned int' olarak kesildi
+  ('main.cpp' kaynak dosyası derleniyor)
+  
+C:\Users\arda\Desktop\orion\eternal\overlay\menu.h(289,31): warning C4309: 'bağımsız değişken': sabit değer kesildi
+  ('main.cpp' kaynak dosyası derleniyor)
+  
+C:\Users\arda\Desktop\orion\eternal\overlay\menu.h(292,116): warning C4305: 'bağımsız değişken': '__int64' iken 'unsigned int' olarak kesildi
+  ('main.cpp' kaynak dosyası derleniyor)
+  
+C:\Users\arda\Desktop\orion\eternal\overlay\menu.h(292,116): warning C4309: 'bağımsız değişken': sabit değer kesildi
+  ('main.cpp' kaynak dosyası derleniyor)
+  
+C:\Users\arda\Desktop\orion\eternal\overlay\menu.h(298,9): warning C4305: 'bağımsız değişken': '__int64' iken 'unsigned int' olarak kesildi
+  ('main.cpp' kaynak dosyası derleniyor)
+  
+C:\Users\arda\Desktop\orion\eternal\overlay\menu.h(298,9): warning C4309: 'bağımsız değişken': sabit değer kesildi
+  ('main.cpp' kaynak dosyası derleniyor)
+  
+C:\Users\arda\Desktop\orion\eternal\overlay\menu.h(303,5): warning C4305: 'bağımsız değişken': '__int64' iken 'unsigned int' olarak kesildi
+  ('main.cpp' kaynak dosyası derleniyor)
+  
+C:\Users\arda\Desktop\orion\eternal\overlay\menu.h(303,5): warning C4309: 'bağımsız değişken': sabit değer kesildi
+  ('main.cpp' kaynak dosyası derleniyor)
+  
+C:\Users\arda\Desktop\orion\eternal\overlay\menu.h(311,12): warning C4244: 'bağımsız değişken': 'float' - 'int' dönüşümü; veri kaybı olabilir
+  ('main.cpp' kaynak dosyası derleniyor)
+  
+C:\Users\arda\Desktop\orion\eternal\overlay\menu.h(336,9): warning C4305: 'bağımsız değişken': '__int64' iken 'unsigned int' olarak kesildi
+  ('main.cpp' kaynak dosyası derleniyor)
+  
+C:\Users\arda\Desktop\orion\eternal\overlay\menu.h(336,9): warning C4309: 'bağımsız değişken': sabit değer kesildi
+  ('main.cpp' kaynak dosyası derleniyor)
+  
+C:\Users\arda\Desktop\orion\eternal\overlay\menu.h(340,5): warning C4305: 'bağımsız değişken': '__int64' iken 'unsigned int' olarak kesildi
+  ('main.cpp' kaynak dosyası derleniyor)
+  
+C:\Users\arda\Desktop\orion\eternal\overlay\menu.h(340,5): warning C4309: 'bağımsız değişken': sabit değer kesildi
+  ('main.cpp' kaynak dosyası derleniyor)
+  
+C:\Users\arda\Desktop\orion\eternal\thirdparty\lazy.hpp(565,30): warning C4244: 'bağımsız değişken': '_Ty' - 'int' dönüşümü; veri kaybı olabilir
+C:\Users\arda\Desktop\orion\eternal\thirdparty\lazy.hpp(565,30): warning C4244:         with
+C:\Users\arda\Desktop\orion\eternal\thirdparty\lazy.hpp(565,30): warning C4244:         [
+C:\Users\arda\Desktop\orion\eternal\thirdparty\lazy.hpp(565,30): warning C4244:             _Ty=float
+C:\Users\arda\Desktop\orion\eternal\thirdparty\lazy.hpp(565,30): warning C4244:         ]
+  ('main.cpp' kaynak dosyası derleniyor)
+      C:\Users\arda\Desktop\orion\eternal\thirdparty\lazy.hpp(565,30):
+      şablon örneği oluşturma bağlamı (önce en eski olan)
+          C:\Users\arda\Desktop\orion\eternal\overlay\menu.h(340,5):
+          derlenen şablon işlevi 'decltype(auto) li::detail::lazy_function<7118111506624634053,BOOL (__cdecl *)(HWND,HWND,int,int,int,int,UINT)>::operator ()<HWND&,nullptr,float,float,int,int,int>(HWND &,nullptr &&,float &&,float &&,int &&,int &&,int &&) const' örneği oluşturma başvurusuna bakın
+  
+C:\Users\arda\Desktop\orion\eternal\overlay\menu.h(387,5): warning C4305: 'bağımsız değişken': '__int64' iken 'unsigned int' olarak kesildi
+  ('main.cpp' kaynak dosyası derleniyor)
+  
+C:\Users\arda\Desktop\orion\eternal\overlay\menu.h(387,5): warning C4309: 'bağımsız değişken': sabit değer kesildi
+  ('main.cpp' kaynak dosyası derleniyor)
+  
+C:\Users\arda\Desktop\orion\eternal\overlay\menu.h(388,5): warning C4305: 'bağımsız değişken': '__int64' iken 'unsigned int' olarak kesildi
+  ('main.cpp' kaynak dosyası derleniyor)
+  
+C:\Users\arda\Desktop\orion\eternal\overlay\menu.h(388,5): warning C4309: 'bağımsız değişken': sabit değer kesildi
+  ('main.cpp' kaynak dosyası derleniyor)
+  
+C:\Users\arda\Desktop\orion\eternal\overlay\menu.h(428,25): warning C4267: 'başlatılıyor': 'size_t' - 'int' dönüşümü; veri kaybı olabilir
+  ('main.cpp' kaynak dosyası derleniyor)
+  
+C:\Users\arda\Desktop\orion\eternal\overlay\menu.h(512,126): warning C4244: 'bağımsız değişken': 'int' - 'float' dönüşümü; veri kaybı olabilir
+  ('main.cpp' kaynak dosyası derleniyor)
+  
+C:\Users\arda\Desktop\orion\eternal\overlay\menu.h(550,134): warning C4244: 'bağımsız değişken': 'int' - 'float' dönüşümü; veri kaybı olabilir
+  ('main.cpp' kaynak dosyası derleniyor)
+  
+C:\Users\arda\Desktop\orion\eternal\overlay\menu.h(620,115): warning C4305: 'bağımsız değişken': 'double' iken 'float' olarak kesildi
+  ('main.cpp' kaynak dosyası derleniyor)
+  
+C:\Users\arda\Desktop\orion\eternal\overlay\menu.h(621,57): warning C4244: '-=': 'double' - 'float' dönüşümü; veri kaybı olabilir
+  ('main.cpp' kaynak dosyası derleniyor)
+  
+C:\Users\arda\Desktop\orion\eternal\overlay\menu.h(667,5): warning C4305: 'bağımsız değişken': '__int64' iken 'unsigned int' olarak kesildi
+  ('main.cpp' kaynak dosyası derleniyor)
+  
+C:\Users\arda\Desktop\orion\eternal\overlay\menu.h(667,5): warning C4309: 'bağımsız değişken': sabit değer kesildi
+  ('main.cpp' kaynak dosyası derleniyor)
+  
+C:\Users\arda\Desktop\orion\eternal\overlay\menu.h(668,5): warning C4305: 'bağımsız değişken': '__int64' iken 'unsigned int' olarak kesildi
+  ('main.cpp' kaynak dosyası derleniyor)
+  
+C:\Users\arda\Desktop\orion\eternal\overlay\menu.h(668,5): warning C4309: 'bağımsız değişken': sabit değer kesildi
+  ('main.cpp' kaynak dosyası derleniyor)
+  
+  imgui.cpp
+  imgui_draw.cpp
+  imgui_impl_dx11.cpp
+  imgui_impl_win32.cpp
+  imgui_tables.cpp
+  imgui_widgets.cpp
+  Kod üretiliyor
+  Previous IPDB was built with incompatible compiler, fall back to full compilation.
+  All 3688 functions were compiled because no usable IPDB/IOBJ from previous compilation was found.
+  Kodun üretilmesi tamamlandı
+  eternal.vcxproj -> C:\Users\arda\Desktop\orion\x64\Release\orion.exe
+  'pwsh.exe' is not recognized as an internal or external command,
+  operable program or batch file.
