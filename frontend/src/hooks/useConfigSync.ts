@@ -10,7 +10,11 @@ const SLIDER_DEBOUNCE_MS = 75;
 
 type UpdateOptions = { debounce?: boolean };
 
-export function useConfigSync(apiKey: string, wsUrl: string) {
+export function useConfigSync(
+  apiKey: string,
+  wsUrl: string,
+  onSessionLost?: () => void
+) {
   const [config, setConfig] = useState<OrionConfig>(DEFAULT_CONFIG);
   const [connected, setConnected] = useState(false);
   const [cppOnline, setCppOnline] = useState(false);
@@ -68,6 +72,12 @@ export function useConfigSync(apiKey: string, wsUrl: string) {
       setCppOnline(false);
     };
 
+    const handleSessionLost = () => {
+      setConnected(false);
+      setCppOnline(false);
+      onSessionLost?.();
+    };
+
     const onPresence = (data: Record<string, unknown>) => {
       const online = (data.cpp_clients as number) > 0;
       setCppOnline(online);
@@ -90,21 +100,25 @@ export function useConfigSync(apiKey: string, wsUrl: string) {
 
     ws.on("connected", onConnected);
     ws.on("disconnected", onDisconnected);
+    ws.on("session_lost", handleSessionLost);
     ws.on("presence", onPresence);
     ws.on("config_snapshot", onConfigSnapshot);
 
-    ws.connect().catch(() => {});
+    ws.connect().catch(() => {
+      handleSessionLost();
+    });
 
     return () => {
       debouncedSendRef.current.cancel();
       ws.off("connected", onConnected);
       ws.off("disconnected", onDisconnected);
+      ws.off("session_lost", handleSessionLost);
       ws.off("presence", onPresence);
       ws.off("config_snapshot", onConfigSnapshot);
       ws.disconnect();
       wsRef.current = null;
     };
-  }, [apiKey, wsUrl]);
+  }, [apiKey, wsUrl, onSessionLost]);
 
   const updateAimbot = useCallback(
     (

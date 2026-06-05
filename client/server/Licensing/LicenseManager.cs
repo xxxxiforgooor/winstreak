@@ -160,6 +160,25 @@ namespace server
 
         // ── Verification ──────────────────────────────────────────────────────────
 
+        /// <summary>
+        /// Lightweight license check for the Node.js relay proxy.
+        /// Validates existence and expiry without HWID binding.
+        /// </summary>
+        public static bool VerifyRelayLicense(string key)
+        {
+            if (string.IsNullOrWhiteSpace(key))
+                return false;
+
+            var license = GetLicense(key.Trim());
+            if (license == null)
+                return false;
+
+            if (license.IsExpired)
+                return false;
+
+            return true;
+        }
+
         public static VerifyResult VerifyLogin(License license, HWID incomingHwid)
         {
             if (license.hwid == null || license.is_resetted)

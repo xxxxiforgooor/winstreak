@@ -10,6 +10,7 @@ import { ColorCycler } from "./ColorCycler";
 interface DashboardProps {
   apiKey: string;
   wsUrl: string;
+  onSessionLost?: () => void;
 }
 
 type Tab = "aim" | "trigger" | "settings";
@@ -17,7 +18,7 @@ type Tab = "aim" | "trigger" | "settings";
 const PANEL_CLASS =
   "relative overflow-hidden rounded-xl border border-white/5 bg-[var(--bg-card)]/90 p-6 shadow-[0_8px_40px_rgb(0_0_0/0.45),0_0_80px_rgb(var(--dynamic-accent-rgb)/0.04)] backdrop-blur-sm";
 
-export function Dashboard({ apiKey, wsUrl }: DashboardProps) {
+export function Dashboard({ apiKey, wsUrl, onSessionLost }: DashboardProps) {
   const {
     config,
     connected,
@@ -26,7 +27,7 @@ export function Dashboard({ apiKey, wsUrl }: DashboardProps) {
     updateTrigger,
     updateSettings,
     sliderOpts,
-  } = useConfigSync(apiKey, wsUrl);
+  } = useConfigSync(apiKey, wsUrl, onSessionLost);
 
   const [tab, setTab] = useState<Tab>("aim");
 

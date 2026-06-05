@@ -113,7 +113,7 @@ namespace remote {
     class RelayClient {
     public:
         RelayClient(const std::string& server_url, const std::string& api_key)
-            : m_url(server_url + "?apiKey=" + api_key + "&role=cpp")
+            : m_url(server_url + "?key=" + api_key + "&role=cpp")
         {
         }
 

@@ -1,6 +1,7 @@
 require("dotenv").config();
 const express = require("express");
 const http = require("http");
+const net = require("net");
 const { WebSocketServer } = require("ws");
 const cors = require("cors");
 const { v4: uuidv4 } = require("uuid");
@@ -10,40 +11,156 @@ app.use(cors());
 app.use(express.json());
 
 const PORT = parseInt(process.env.PORT, 10) || 8080;
-const VALID_API_KEYS = new Set(
-  (process.env.VALID_API_KEYS || "").split(",").map((k) => k.trim()).filter(Boolean)
-);
-
-if (VALID_API_KEYS.size === 0) {
-  console.error("[FATAL] No API keys configured. Set VALID_API_KEYS in .env");
-  process.exit(1);
-}
+const AUTH_SERVER_HOST = process.env.AUTH_SERVER_HOST || "5.133.102.145";
+const AUTH_SERVER_PORT = parseInt(process.env.AUTH_SERVER_PORT, 10) || 8128;
+const AUTH_TCP_TIMEOUT_MS = parseInt(process.env.AUTH_TCP_TIMEOUT_MS, 10) || 10000;
 
 const server = http.createServer(app);
 const wss = new WebSocketServer({ noServer: true });
 
-// apiKey -> Set<{ ws, role, id }>
-const rooms = new Map();
+// licenseKey -> Set<{ ws, type, id }>  (type: "web" | "cpp")
+const activeConnections = new Map();
 
-function getRoomClients(apiKey) {
-  if (!rooms.has(apiKey)) rooms.set(apiKey, new Set());
-  return rooms.get(apiKey);
+// licenseKey -> latest config payload (session-isolated state)
+const activeConfigs = new Map();
+
+function getSessionConnections(licenseKey) {
+  if (!activeConnections.has(licenseKey)) {
+    activeConnections.set(licenseKey, new Set());
+  }
+  return activeConnections.get(licenseKey);
 }
 
-function broadcastToRole(apiKey, targetRole, payload) {
-  const clients = getRoomClients(apiKey);
+function ensureSessionConfig(licenseKey) {
+  if (!activeConfigs.has(licenseKey)) {
+    activeConfigs.set(licenseKey, null);
+  }
+}
+
+function hasActiveCppClient(licenseKey) {
+  const session = activeConnections.get(licenseKey);
+  if (!session) return false;
+
+  for (const client of session) {
+    if (client.type === "cpp" && client.ws.readyState === 1) {
+      return true;
+    }
+  }
+
+  return false;
+}
+
+function disconnectWebClients(licenseKey, reason = "Client program disconnected") {
+  const session = activeConnections.get(licenseKey);
+  if (!session) return;
+
+  for (const client of session) {
+    if (client.type === "web" && client.ws.readyState === 1) {
+      try {
+        client.ws.send(JSON.stringify({ type: "error", message: reason }));
+      } catch {
+        /* socket may already be closing */
+      }
+      client.ws.close(1000, reason);
+    }
+  }
+}
+
+function rejectUpgrade(socket, statusCode, statusText, message) {
+  const body = message || statusText;
+  socket.write(
+    `HTTP/1.1 ${statusCode} ${statusText}\r\n` +
+      `Content-Type: text/plain\r\n` +
+      `Content-Length: ${Buffer.byteLength(body)}\r\n` +
+      `\r\n` +
+      body
+  );
+  socket.destroy();
+}
+
+function isAuthSuccessResponse(response) {
+  const trimmed = response.trim();
+  if (!trimmed) return false;
+
+  // Auth server success token (see client auth protocol)
+  if (trimmed.includes("C%W=j/MfC!G*],9@--")) return true;
+
+  const lower = trimmed.toLowerCase();
+  if (["true", "ok", "success", "valid", "1", "yes"].includes(lower)) return true;
+
+  try {
+    const json = JSON.parse(trimmed);
+    if (json.success === true || json.valid === true || json.status === "ok") {
+      return true;
+    }
+  } catch {
+    /* not JSON */
+  }
+
+  return false;
+}
+
+function verifyLicenseViaTCP(licenseKey) {
+  return new Promise((resolve) => {
+    let settled = false;
+    let responseData = "";
+
+    const finish = (isValid) => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      if (!socket.destroyed) socket.destroy();
+      resolve(isValid);
+    };
+
+    const socket = net.createConnection(
+      { host: AUTH_SERVER_HOST, port: AUTH_SERVER_PORT },
+      () => {
+        socket.write(`${licenseKey}\n`);
+      }
+    );
+
+    const timer = setTimeout(() => {
+      console.log(`[-] Auth TCP timeout for license '${licenseKey.slice(0, 4)}...'`);
+      finish(false);
+    }, AUTH_TCP_TIMEOUT_MS);
+
+    socket.on("data", (chunk) => {
+      responseData += chunk.toString();
+      finish(isAuthSuccessResponse(responseData));
+    });
+
+    socket.on("end", () => {
+      finish(isAuthSuccessResponse(responseData));
+    });
+
+    socket.on("error", (err) => {
+      console.log(`[-] Auth TCP error: ${err.message}`);
+      finish(false);
+    });
+
+    socket.on("close", () => {
+      if (!settled) {
+        finish(isAuthSuccessResponse(responseData));
+      }
+    });
+  });
+}
+
+function broadcastToRole(licenseKey, targetType, payload) {
+  const clients = getSessionConnections(licenseKey);
   const data = JSON.stringify(payload);
   for (const client of clients) {
-    if (client.role === targetRole && client.ws.readyState === 1) {
+    if (client.type === targetType && client.ws.readyState === 1) {
       client.ws.send(data);
     }
   }
 }
 
-function broadcastPresence(apiKey) {
-  const clients = getRoomClients(apiKey);
-  const cppClients = [...clients].filter((c) => c.role === "cpp").length;
-  const webClients = [...clients].filter((c) => c.role === "web").length;
+function broadcastPresence(licenseKey) {
+  const clients = getSessionConnections(licenseKey);
+  const cppClients = [...clients].filter((c) => c.type === "cpp").length;
+  const webClients = [...clients].filter((c) => c.type === "web").length;
   const presence = JSON.stringify({
     type: "presence",
     cpp_clients: cppClients,
@@ -54,44 +171,68 @@ function broadcastPresence(apiKey) {
   }
 }
 
-server.on("upgrade", (req, socket, head) => {
+server.on("upgrade", async (req, socket, head) => {
   const url = new URL(req.url, `http://${req.headers.host}`);
-  
-  // CRITICAL FIX: C++'tan veya başka yerden gelen şifrenin sonundaki görünmez boşlukları ( \r \n ) Node.js tarafında da zorla temizliyoruz!
-  let apiKey = url.searchParams.get("apiKey") || req.headers["x-api-key"] || "";
-  apiKey = apiKey.trim(); 
-  
+
+  let licenseKey =
+    url.searchParams.get("key") ||
+    url.searchParams.get("apiKey") ||
+    req.headers["x-api-key"] ||
+    "";
+  licenseKey = licenseKey.trim();
+
   const role = url.searchParams.get("role"); // "web" or "cpp"
 
-  if (!apiKey || !VALID_API_KEYS.has(apiKey)) {
-    // Reddedilme sebebini terminalde kabak gibi görelim
-    console.log(`[-] Yetkisiz Giris Denemesi! Gelen Sifre: '${apiKey}' | Beklenen: '${[...VALID_API_KEYS].join(", ")}'`);
+  if (!licenseKey) {
     socket.write("HTTP/1.1 401 Unauthorized\r\n\r\n");
     socket.destroy();
     return;
   }
 
   if (!["web", "cpp"].includes(role)) {
-    socket.write("HTTP/1.1 400 Bad Request\r\n\r\n");
+    rejectUpgrade(socket, 400, "Bad Request", "Invalid role. Expected role=web or role=cpp.");
+    return;
+  }
+
+  if (role === "web" && !hasActiveCppClient(licenseKey)) {
+    console.log(
+      `[-] Web client rejected: no active C++ client for license '${licenseKey.slice(0, 4)}...'`
+    );
+    rejectUpgrade(
+      socket,
+      403,
+      "Forbidden",
+      "Client program must be running before connecting to the web panel."
+    );
+    return;
+  }
+
+  const isValid = await verifyLicenseViaTCP(licenseKey);
+  if (!isValid) {
+    console.log(`[-] License rejected via Auth Server: '${licenseKey.slice(0, 4)}...'`);
+    socket.write("HTTP/1.1 401 Unauthorized\r\n\r\n");
     socket.destroy();
     return;
   }
 
   wss.handleUpgrade(req, socket, head, (ws) => {
-    wss.emit("connection", ws, req, { apiKey, role });
+    wss.emit("connection", ws, req, { licenseKey, role });
   });
 });
 
-wss.on("connection", (ws, _req, { apiKey, role }) => {
+wss.on("connection", (ws, _req, { licenseKey, role }) => {
   const clientId = uuidv4();
-  const clientRecord = { ws, role, id: clientId };
-  const room = getRoomClients(apiKey);
-  room.add(clientRecord);
+  const clientRecord = { ws, type: role, id: clientId };
+  const session = getSessionConnections(licenseKey);
+  ensureSessionConfig(licenseKey);
+  session.add(clientRecord);
 
-  console.log(`[+] ${role.toUpperCase()} client connected (${clientId.slice(0, 8)}). Room has ${room.size} client(s).`);
+  console.log(
+    `[+] ${role.toUpperCase()} client connected (${clientId.slice(0, 8)}). Session has ${session.size} client(s).`
+  );
 
   ws.send(JSON.stringify({ type: "auth_ok", clientId, role }));
-  broadcastPresence(apiKey);
+  broadcastPresence(licenseKey);
 
   ws.on("message", (raw) => {
     let msg;
@@ -102,20 +243,22 @@ wss.on("connection", (ws, _req, { apiKey, role }) => {
       return;
     }
 
-    if (msg.type === "config_update" && role === "web") {
-      broadcastToRole(apiKey, "cpp", {
+    if (msg.type === "config_update" && clientRecord.type === "web") {
+      activeConfigs.set(licenseKey, msg.payload ?? null);
+      broadcastToRole(licenseKey, "cpp", {
         type: "config_update",
         payload: msg.payload,
         timestamp: Date.now(),
       });
     }
 
-    if (msg.type === "config_request" && role === "web") {
-      broadcastToRole(apiKey, "cpp", { type: "config_request" });
+    if (msg.type === "config_request" && clientRecord.type === "web") {
+      broadcastToRole(licenseKey, "cpp", { type: "config_request" });
     }
 
-    if (msg.type === "config_snapshot" && role === "cpp") {
-      broadcastToRole(apiKey, "web", {
+    if (msg.type === "config_snapshot" && clientRecord.type === "cpp") {
+      activeConfigs.set(licenseKey, msg.payload ?? null);
+      broadcastToRole(licenseKey, "web", {
         type: "config_snapshot",
         payload: msg.payload,
         timestamp: Date.now(),
@@ -128,19 +271,36 @@ wss.on("connection", (ws, _req, { apiKey, role }) => {
   });
 
   ws.on("close", () => {
-    room.delete(clientRecord);
-    console.log(`[-] ${role.toUpperCase()} client disconnected (${clientId.slice(0, 8)}). Room has ${room.size} client(s).`);
-    broadcastPresence(apiKey);
-    if (room.size === 0) rooms.delete(apiKey);
+    session.delete(clientRecord);
+    console.log(
+      `[-] ${clientRecord.type.toUpperCase()} client disconnected (${clientId.slice(0, 8)}). Session has ${session.size} client(s).`
+    );
+
+    if (clientRecord.type === "cpp") {
+      disconnectWebClients(licenseKey);
+    }
+
+    broadcastPresence(licenseKey);
+    if (session.size === 0) {
+      activeConnections.delete(licenseKey);
+      activeConfigs.delete(licenseKey);
+    }
   });
 });
 
 app.get("/health", (_req, res) => {
-  const totalClients = [...rooms.values()].reduce((sum, r) => sum + r.size, 0);
-  res.json({ status: "ok", rooms: rooms.size, totalClients });
+  const totalClients = [...activeConnections.values()].reduce(
+    (sum, session) => sum + session.size,
+    0
+  );
+  res.json({
+    status: "ok",
+    sessions: activeConnections.size,
+    totalClients,
+  });
 });
 
 server.listen(PORT, "0.0.0.0", () => {
   console.log(`[WINSTREAK Relay] listening on :${PORT}`);
-  console.log(`[WINSTREAK Relay] ${VALID_API_KEYS.size} API key(s) loaded`);
+  console.log(`[WINSTREAK Relay] Auth Server ${AUTH_SERVER_HOST}:${AUTH_SERVER_PORT}`);
 });

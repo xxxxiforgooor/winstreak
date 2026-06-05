@@ -4,6 +4,88 @@ import type { OrionConfig } from "./types";
 
 type MessageHandler = (data: Record<string, unknown>) => void;
 
+export const CPP_REQUIRED_MESSAGE =
+  "Lütfen önce programı çalıştırın. (Please start the application first.)";
+
+export class WebSocketConnectionError extends Error {
+  readonly code: "cpp_required" | "connection_failed" | "timeout";
+
+  constructor(message: string, code: "cpp_required" | "connection_failed" | "timeout") {
+    super(message);
+    this.name = "WebSocketConnectionError";
+    this.code = code;
+  }
+}
+
+export function buildWebSocketUrl(serverUrl: string, apiKey: string): string {
+  return `${serverUrl}?apiKey=${encodeURIComponent(apiKey)}&role=web`;
+}
+
+function isSessionTerminatedMessage(message: unknown): boolean {
+  if (typeof message !== "string") return false;
+  const lower = message.toLowerCase();
+  return (
+    lower.includes("client program") ||
+    lower.includes("disconnected") ||
+    lower.includes("must be running")
+  );
+}
+
+/** One-shot connection probe used by the login page before entering the dashboard. */
+export function probeWebSocketConnection(
+  serverUrl: string,
+  apiKey: string,
+  timeoutMs = 5000
+): Promise<void> {
+  return new Promise((resolve, reject) => {
+    const wsUrl = buildWebSocketUrl(serverUrl, apiKey);
+    let opened = false;
+    let settled = false;
+
+    const finish = (action: () => void) => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      action();
+    };
+
+    let ws: WebSocket;
+    try {
+      ws = new WebSocket(wsUrl);
+    } catch {
+      reject(new WebSocketConnectionError(CPP_REQUIRED_MESSAGE, "cpp_required"));
+      return;
+    }
+
+    const timer = setTimeout(() => {
+      ws.close();
+      finish(() =>
+        reject(new WebSocketConnectionError("Connection timed out", "timeout"))
+      );
+    }, timeoutMs);
+
+    ws.onopen = () => {
+      opened = true;
+      ws.close();
+      finish(() => resolve());
+    };
+
+    ws.onerror = () => {
+      finish(() =>
+        reject(new WebSocketConnectionError(CPP_REQUIRED_MESSAGE, "cpp_required"))
+      );
+    };
+
+    ws.onclose = () => {
+      if (!opened) {
+        finish(() =>
+          reject(new WebSocketConnectionError(CPP_REQUIRED_MESSAGE, "cpp_required"))
+        );
+      }
+    };
+  });
+}
+
 export class OrionWebSocket {
   private ws: WebSocket | null = null;
   private apiKey: string;
@@ -11,6 +93,7 @@ export class OrionWebSocket {
   private handlers = new Map<string, MessageHandler[]>();
   private reconnectTimer: ReturnType<typeof setTimeout> | null = null;
   private intentionalClose = false;
+  private sessionLost = false;
 
   constructor(serverUrl: string, apiKey: string) {
     this.url = serverUrl;
@@ -20,25 +103,38 @@ export class OrionWebSocket {
   connect(): Promise<void> {
     return new Promise((resolve, reject) => {
       this.intentionalClose = false;
-      const wsUrl = `${this.url}?apiKey=${encodeURIComponent(this.apiKey)}&role=web`;
+      this.sessionLost = false;
+      const wsUrl = buildWebSocketUrl(this.url, this.apiKey);
+      let opened = false;
+      let settled = false;
+
+      const settle = (action: () => void) => {
+        if (settled) return;
+        settled = true;
+        action();
+      };
 
       try {
         this.ws = new WebSocket(wsUrl);
       } catch {
-        reject(new Error("Failed to create WebSocket"));
+        reject(new WebSocketConnectionError("Failed to create WebSocket", "connection_failed"));
         return;
       }
 
       this.ws.onopen = () => {
+        opened = true;
         this.emit("connected", {});
         this.requestConfigSnapshot();
-        resolve();
+        settle(() => resolve());
       };
 
       this.ws.onmessage = (event) => {
         try {
           const data = JSON.parse(event.data);
           if (data && typeof data.type === "string") {
+            if (data.type === "error" && isSessionTerminatedMessage(data.message)) {
+              this.handleSessionLost(data);
+            }
             this.emit(data.type, data);
           }
         } catch {
@@ -47,20 +143,56 @@ export class OrionWebSocket {
       };
 
       this.ws.onerror = () => {
-        reject(new Error("WebSocket connection failed"));
+        if (!opened) {
+          settle(() =>
+            reject(new WebSocketConnectionError(CPP_REQUIRED_MESSAGE, "cpp_required"))
+          );
+        }
       };
 
-      this.ws.onclose = () => {
-        this.emit("disconnected", {});
-        if (!this.intentionalClose) {
-          this.scheduleReconnect();
+      this.ws.onclose = (event) => {
+        if (!this.sessionLost && isSessionTerminatedMessage(event.reason)) {
+          this.handleSessionLost({ message: event.reason });
+          return;
         }
+
+        if (this.sessionLost || this.intentionalClose) {
+          if (!opened) {
+            settle(() =>
+              reject(new WebSocketConnectionError(CPP_REQUIRED_MESSAGE, "cpp_required"))
+            );
+          }
+          return;
+        }
+
+        this.emit("disconnected", { code: event.code, reason: event.reason });
+
+        if (!opened) {
+          settle(() =>
+            reject(new WebSocketConnectionError(CPP_REQUIRED_MESSAGE, "cpp_required"))
+          );
+          return;
+        }
+
+        this.scheduleReconnect();
       };
     });
   }
 
+  private handleSessionLost(data: Record<string, unknown>) {
+    if (this.sessionLost) return;
+    this.sessionLost = true;
+    this.intentionalClose = true;
+    if (this.reconnectTimer) {
+      clearTimeout(this.reconnectTimer);
+      this.reconnectTimer = null;
+    }
+    this.emit("session_lost", data);
+    this.ws?.close();
+  }
+
   private scheduleReconnect() {
-    if (this.reconnectTimer) return;
+    if (this.reconnectTimer || this.intentionalClose) return;
     this.reconnectTimer = setTimeout(() => {
       this.reconnectTimer = null;
       this.connect().catch(() => {});

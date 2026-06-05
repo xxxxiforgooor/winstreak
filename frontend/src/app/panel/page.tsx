@@ -3,6 +3,11 @@
 import { useState, useCallback } from "react";
 import { Dashboard } from "@/components/Dashboard";
 import { useSession } from "@/components/SessionProvider";
+import {
+  CPP_REQUIRED_MESSAGE,
+  probeWebSocketConnection,
+  WebSocketConnectionError,
+} from "@/lib/websocket";
 
 const WS_URL = process.env.NEXT_PUBLIC_WS_URL || "wss://api.winstreak.dev";
 
@@ -21,35 +26,32 @@ export default function PanelPage() {
     setError("");
 
     try {
-      const ws = new WebSocket(`${WS_URL}?apiKey=${encodeURIComponent(apiKey.trim())}&role=web`);
-
-      await new Promise<void>((resolve, reject) => {
-        const timeout = setTimeout(() => {
-          ws.close();
-          reject(new Error("Connection timed out"));
-        }, 5000);
-
-        ws.onopen = () => {
-          clearTimeout(timeout);
-          ws.close();
-          resolve();
-        };
-        ws.onerror = () => {
-          clearTimeout(timeout);
-          reject(new Error("Invalid API key or server unreachable"));
-        };
-      });
-
+      await probeWebSocketConnection(WS_URL, apiKey.trim());
       setAuthenticated(true);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Connection failed");
+      if (err instanceof WebSocketConnectionError && err.code === "cpp_required") {
+        setError(CPP_REQUIRED_MESSAGE);
+      } else if (err instanceof Error) {
+        setError(err.message);
+      } else {
+        setError("Connection failed");
+      }
     } finally {
       setLoading(false);
     }
   }, [apiKey, setAuthenticated]);
 
   if (isAuthenticated) {
-    return <Dashboard apiKey={apiKey.trim()} wsUrl={WS_URL} />;
+    return (
+      <Dashboard
+        apiKey={apiKey.trim()}
+        wsUrl={WS_URL}
+        onSessionLost={() => {
+          setAuthenticated(false);
+          setError(CPP_REQUIRED_MESSAGE);
+        }}
+      />
+    );
   }
 
   return (

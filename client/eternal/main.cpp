@@ -191,7 +191,7 @@ int main() {
             ix::initNetSystem();
 
             // 3. BAĞLANTIYI BAŞLAT
-            auto relay = new remote::RelayClient("ws://127.0.0.1:8080/", key);
+            auto relay = new remote::RelayClient("wss://api.winstreak.dev/", key);
             relay->start();
 
             std::thread(colorbot::aimbot).detach();

@@ -17,6 +17,7 @@ namespace server
 
             TCP.server = new SimpleTcpServer(Config.Server.IpPort);
             TCP.server.Events.DataReceived += TCP.DataReceived;
+            TCP.server.Events.ClientDisconnected += TCP.ClientDisconnected;
             TCP.server.Start();
             ConsoleLogger.Log("SERVER", ConsoleColor.Yellow, $"TCP listener started on port {Config.Server.IpPort.Split(':')[1]}");
 

@@ -15,7 +15,7 @@ namespace server
 
         public static class Discord
         {
-            public static string BotToken = "MTQ4NTgxNTQzMjUxNzY0ODQzNA.GH1eLJ.XPY_Nfopy-nIUtzSnZDgr_Q_5kJeOktAP87R64";
+            public static string BotToken = "MTQ4NTgxNTQzMjUxNzY0ODQzNA.GH1eLJ.XPY_Nfopy-nIUtzSnZDgr_Q_5kJeOktAP87R64"; //bok
         }
 
         public static class Server

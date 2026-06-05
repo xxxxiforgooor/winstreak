@@ -1,0 +1,37 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\arda\\Desktop\\winstreak\\client\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{7B5651D3-0675-4D35-A4E8-E8D8097F6FD9}|server\\server.csproj|c:\\users\\arda\\desktop\\winstreak\\client\\server\\config.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7B5651D3-0675-4D35-A4E8-E8D8097F6FD9}|server\\server.csproj|solutionrelative:server\\config.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Config.cs",
+              "DocumentMoniker": "C:\\Users\\arda\\Desktop\\winstreak\\client\\server\\Config.cs",
+              "RelativeDocumentMoniker": "server\\Config.cs",
+              "ToolTip": "C:\\Users\\arda\\Desktop\\winstreak\\client\\server\\Config.cs",
+              "RelativeToolTip": "server\\Config.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAB9AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-05T13:16:35.021Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
