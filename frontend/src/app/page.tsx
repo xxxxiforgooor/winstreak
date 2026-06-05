@@ -365,20 +365,24 @@ export default function Home() {
 
             <h1 className="text-4xl font-black leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">
               <span className="bg-gradient-to-b from-white to-neutral-500 bg-clip-text text-transparent">
-                Purchase{" "}
+                Purchase
               </span>
+              <br />
               <span className="bg-gradient-to-r from-red-500 via-red-600 to-red-500 bg-clip-text text-transparent drop-shadow-[0_0_30px_rgba(220,38,38,0.4)]">
                 VALORANT
               </span>
               <br />
               <span className="bg-gradient-to-b from-white to-neutral-500 bg-clip-text text-transparent">
-                Cheats at the{" "}
+                Cheats at the
               </span>
-              <span className="bg-gradient-to-r from-red-500 via-red-600 to-red-500 bg-clip-text text-transparent drop-shadow-[0_0_30px_rgba(220,38,38,0.4)]">
-                best prices
-              </span>
-              <span className="bg-gradient-to-b from-white/70 to-neutral-600 bg-clip-text text-transparent">
-                .
+              <br />
+              <span className="whitespace-nowrap">
+                <span className="bg-gradient-to-r from-red-500 via-red-600 to-red-500 bg-clip-text text-transparent drop-shadow-[0_0_30px_rgba(220,38,38,0.4)]">
+                  best prices
+                </span>
+                <span className="bg-gradient-to-b from-white/70 to-neutral-600 bg-clip-text text-transparent">
+                  .
+                </span>
               </span>
             </h1>
 
