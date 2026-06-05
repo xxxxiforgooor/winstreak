@@ -51,11 +51,20 @@ namespace server
         {
             try
             {
-                bool isValid = LicenseManager.VerifyRelayLicense(licenseKey);
-                string response = isValid ? "success\n" : "failed\n";
+                var result = LicenseManager.VerifyRelayLicense(licenseKey);
+                string response = result.Success
+                    ? $"success|{result.TimeRemaining}\n"
+                    : "failed\n";
 
-                if (isValid)
-                    ConsoleLogger.Log("RELAY-VERIFY", ConsoleColor.Green, ("License Key", licenseKey), ("IP", ipPort));
+                if (result.Success)
+                {
+                    ConsoleLogger.Log(
+                        "RELAY-VERIFY",
+                        ConsoleColor.Green,
+                        ("License Key", licenseKey),
+                        ("Time Remaining", result.TimeRemaining),
+                        ("IP", ipPort));
+                }
                 else
                     ConsoleLogger.Log("RELAY-VERIFY", ConsoleColor.Red, ("License Key", licenseKey), ("IP", ipPort));
 

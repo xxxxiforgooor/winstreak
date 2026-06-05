@@ -28,10 +28,10 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} dark h-full antialiased`}
       suppressHydrationWarning
     >
-      <body className="flex min-h-screen flex-col bg-[var(--bg-primary)]">
+      <body className="flex min-h-screen flex-col bg-[#050505] text-white">
         <ThemeProvider>
           <SessionProvider>
             <AppChrome>{children}</AppChrome>

@@ -18,7 +18,9 @@ export function Toggle({ label, checked, onChange }: ToggleProps) {
         aria-checked={checked}
         onClick={() => onChange(!checked)}
         className={`
-          relative h-[22px] w-11 rounded-full transition-all duration-500 ease-out
+          relative h-[22px] w-11 rounded-full outline-none ring-0
+          transition-all duration-500 ease-out
+          focus:outline-none focus:ring-0 focus-visible:outline-none
           ${checked
             ? "bg-gradient-to-r from-red-700 to-red-500 shadow-[0_0_12px_rgba(220,38,38,0.4),0_0_24px_rgba(220,38,38,0.15)]"
             : "border border-white/[0.08] bg-white/[0.03]"

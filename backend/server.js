@@ -78,26 +78,38 @@ function rejectUpgrade(socket, statusCode, statusText, message) {
   socket.destroy();
 }
 
-function isAuthSuccessResponse(response) {
+function parseAuthResponse(response) {
   const trimmed = response.trim();
-  if (!trimmed) return false;
-
-  // Auth server success token (see client auth protocol)
-  if (trimmed.includes("C%W=j/MfC!G*],9@--")) return true;
+  if (!trimmed) return { valid: false, expiry: null };
 
   const lower = trimmed.toLowerCase();
-  if (["true", "ok", "success", "valid", "1", "yes"].includes(lower)) return true;
+
+  if (lower.startsWith("success")) {
+    const pipeIdx = trimmed.indexOf("|");
+    const expiry =
+      pipeIdx >= 0 ? trimmed.slice(pipeIdx + 1).trim() || null : null;
+    return { valid: true, expiry };
+  }
+
+  // Legacy auth server success token (see client auth protocol)
+  if (trimmed.includes("C%W=j/MfC!G*],9@--")) {
+    return { valid: true, expiry: null };
+  }
+
+  if (["true", "ok", "valid", "1", "yes"].includes(lower)) {
+    return { valid: true, expiry: null };
+  }
 
   try {
     const json = JSON.parse(trimmed);
     if (json.success === true || json.valid === true || json.status === "ok") {
-      return true;
+      return { valid: true, expiry: json.expiry ?? null };
     }
   } catch {
     /* not JSON */
   }
 
-  return false;
+  return { valid: false, expiry: null };
 }
 
 function verifyLicenseViaTCP(licenseKey) {
@@ -105,12 +117,12 @@ function verifyLicenseViaTCP(licenseKey) {
     let settled = false;
     let responseData = "";
 
-    const finish = (isValid) => {
+    const finish = (result) => {
       if (settled) return;
       settled = true;
       clearTimeout(timer);
       if (!socket.destroyed) socket.destroy();
-      resolve(isValid);
+      resolve(result);
     };
 
     const socket = net.createConnection(
@@ -122,26 +134,26 @@ function verifyLicenseViaTCP(licenseKey) {
 
     const timer = setTimeout(() => {
       console.log(`[-] Auth TCP timeout for license '${licenseKey.slice(0, 4)}...'`);
-      finish(false);
+      finish({ valid: false, expiry: null });
     }, AUTH_TCP_TIMEOUT_MS);
 
     socket.on("data", (chunk) => {
       responseData += chunk.toString();
-      finish(isAuthSuccessResponse(responseData));
+      finish(parseAuthResponse(responseData));
     });
 
     socket.on("end", () => {
-      finish(isAuthSuccessResponse(responseData));
+      finish(parseAuthResponse(responseData));
     });
 
     socket.on("error", (err) => {
       console.log(`[-] Auth TCP error: ${err.message}`);
-      finish(false);
+      finish({ valid: false, expiry: null });
     });
 
     socket.on("close", () => {
       if (!settled) {
-        finish(isAuthSuccessResponse(responseData));
+        finish(parseAuthResponse(responseData));
       }
     });
   });
@@ -207,8 +219,8 @@ server.on("upgrade", async (req, socket, head) => {
     return;
   }
 
-  const isValid = await verifyLicenseViaTCP(licenseKey);
-  if (!isValid) {
+  const auth = await verifyLicenseViaTCP(licenseKey);
+  if (!auth.valid) {
     console.log(`[-] License rejected via Auth Server: '${licenseKey.slice(0, 4)}...'`);
     socket.write("HTTP/1.1 401 Unauthorized\r\n\r\n");
     socket.destroy();
@@ -216,11 +228,11 @@ server.on("upgrade", async (req, socket, head) => {
   }
 
   wss.handleUpgrade(req, socket, head, (ws) => {
-    wss.emit("connection", ws, req, { licenseKey, role });
+    wss.emit("connection", ws, req, { licenseKey, role, expiry: auth.expiry });
   });
 });
 
-wss.on("connection", (ws, _req, { licenseKey, role }) => {
+wss.on("connection", (ws, _req, { licenseKey, role, expiry }) => {
   const clientId = uuidv4();
   const clientRecord = { ws, type: role, id: clientId };
   const session = getSessionConnections(licenseKey);
@@ -231,7 +243,7 @@ wss.on("connection", (ws, _req, { licenseKey, role }) => {
     `[+] ${role.toUpperCase()} client connected (${clientId.slice(0, 8)}). Session has ${session.size} client(s).`
   );
 
-  ws.send(JSON.stringify({ type: "auth_ok", clientId, role }));
+  ws.send(JSON.stringify({ type: "auth_ok", clientId, role, expiry: expiry ?? null }));
   broadcastPresence(licenseKey);
 
   ws.on("message", (raw) => {

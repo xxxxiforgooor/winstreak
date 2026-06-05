@@ -11,7 +11,7 @@ import {
   type ReactNode,
 } from "react";
 
-const DEFAULT_ACCENT = "#ffffff";
+const DEFAULT_ACCENT = "#dc2626";
 const STORAGE_KEY = "winstreak-accent";
 
 type AccentContextValue = {
@@ -56,9 +56,8 @@ function AccentProvider({ children }: { children: ReactNode }) {
   const [hydrated, setHydrated] = useState(false);
 
   useEffect(() => {
-    const stored = window.localStorage.getItem(STORAGE_KEY);
-    const initial = (stored && normalizeHex(stored)) || DEFAULT_ACCENT;
-    setAccentState(initial);
+    setAccentState(DEFAULT_ACCENT);
+    window.localStorage.setItem(STORAGE_KEY, DEFAULT_ACCENT);
     setHydrated(true);
   }, []);
 

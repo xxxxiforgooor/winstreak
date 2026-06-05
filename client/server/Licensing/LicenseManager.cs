@@ -34,6 +34,24 @@ namespace server
             ? FormatTimeRemaining(DateTimeOffset.FromUnixTimeSeconds(expiry.Value) - DateTimeOffset.UtcNow)
             : "Not activated";
 
+        [BsonIgnore]
+        public string RelayTimeRemaining
+        {
+            get
+            {
+                if (IsActivated && !IsExpired)
+                {
+                    return FormatRelayTimeRemaining(
+                        DateTimeOffset.FromUnixTimeSeconds(expiry.Value) - DateTimeOffset.UtcNow);
+                }
+
+                if (IsActivated && IsExpired)
+                    return "Expired";
+
+                return $"{initial_days}d (not activated)";
+            }
+        }
+
         private static string FormatTimeRemaining(TimeSpan remaining)
         {
             var parts = new List<string>();
@@ -45,6 +63,28 @@ namespace server
 
             return string.Join(" ", parts);
         }
+
+        private static string FormatRelayTimeRemaining(TimeSpan remaining)
+        {
+            if (remaining < TimeSpan.Zero)
+                remaining = TimeSpan.Zero;
+
+            var parts = new List<string>();
+
+            if (remaining.Days > 0)
+                parts.Add($"{remaining.Days}d");
+
+            parts.Add($"{remaining.Hours}h");
+            parts.Add($"{remaining.Minutes}m");
+
+            return string.Join(" ", parts);
+        }
+    }
+
+    public class RelayVerifyResult
+    {
+        public bool Success { get; set; }
+        public string TimeRemaining { get; set; }
     }
 
     public class HWID
@@ -164,19 +204,23 @@ namespace server
         /// Lightweight license check for the Node.js relay proxy.
         /// Validates existence and expiry without HWID binding.
         /// </summary>
-        public static bool VerifyRelayLicense(string key)
+        public static RelayVerifyResult VerifyRelayLicense(string key)
         {
             if (string.IsNullOrWhiteSpace(key))
-                return false;
+                return new RelayVerifyResult { Success = false, TimeRemaining = null };
 
             var license = GetLicense(key.Trim());
             if (license == null)
-                return false;
+                return new RelayVerifyResult { Success = false, TimeRemaining = null };
 
             if (license.IsExpired)
-                return false;
+                return new RelayVerifyResult { Success = false, TimeRemaining = "Expired" };
 
-            return true;
+            return new RelayVerifyResult
+            {
+                Success = true,
+                TimeRemaining = license.RelayTimeRemaining
+            };
         }
 
         public static VerifyResult VerifyLogin(License license, HWID incomingHwid)

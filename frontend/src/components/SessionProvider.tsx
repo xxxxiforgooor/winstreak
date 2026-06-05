@@ -11,19 +11,31 @@ import {
 type SessionContextValue = {
   isAuthenticated: boolean;
   setAuthenticated: (value: boolean) => void;
+  expiry: string | null;
+  setExpiry: (value: string | null) => void;
 };
 
 const SessionContext = createContext<SessionContextValue | null>(null);
 
 export function SessionProvider({ children }: { children: ReactNode }) {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [expiry, setExpiryState] = useState<string | null>(null);
+
+  const setExpiry = useCallback((value: string | null) => {
+    setExpiryState(value);
+  }, []);
 
   const setAuthenticated = useCallback((value: boolean) => {
     setIsAuthenticated(value);
+    if (!value) {
+      setExpiryState(null);
+    }
   }, []);
 
   return (
-    <SessionContext.Provider value={{ isAuthenticated, setAuthenticated }}>
+    <SessionContext.Provider
+      value={{ isAuthenticated, setAuthenticated, expiry, setExpiry }}
+    >
       {children}
     </SessionContext.Provider>
   );
