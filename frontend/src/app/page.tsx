@@ -407,7 +407,11 @@ export default function Home() {
 
       {/* ── payment strip ── */}
       <section className="relative z-10 border-y border-white/[0.04]">
-        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-center gap-3 px-5 py-6 md:gap-6">
+        <div className="mx-auto max-w-5xl px-5 py-6">
+          <p className="mb-5 text-center text-xs font-semibold uppercase tracking-[0.2em] text-white/40">
+            Payment Methods
+          </p>
+          <div className="flex flex-wrap items-center justify-center gap-3 md:gap-6">
           {PAYMENTS.map((m) => (
             <div
               key={m}
@@ -416,6 +420,7 @@ export default function Home() {
               {m}
             </div>
           ))}
+          </div>
         </div>
       </section>
 
