@@ -5,7 +5,7 @@ import type { OrionConfig } from "./types";
 type MessageHandler = (data: Record<string, unknown>) => void;
 
 export const CPP_REQUIRED_MESSAGE =
-  "Lütfen önce programı çalıştırın. (Please start the application first.)";
+  "Please start the application first.";
 
 export class WebSocketConnectionError extends Error {
   readonly code: "cpp_required" | "connection_failed" | "timeout";

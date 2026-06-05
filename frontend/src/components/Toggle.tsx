@@ -23,12 +23,13 @@ export function Toggle({ label, checked, onChange }: ToggleProps) {
         style={{ WebkitTapHighlightColor: "transparent" }}
         className={`
           relative h-[22px] w-11 rounded-full
-          outline-none focus:outline-none focus:ring-0 focus-visible:outline-none focus-visible:ring-0 focus:border-transparent
-          active:outline-none active:ring-0
+          !outline-none !ring-0 !ring-transparent !border-transparent
+          focus:!ring-0 focus:!outline-none focus-visible:!ring-0 focus-visible:!outline-none
+          active:!outline-none active:!ring-0
           transition-all duration-500 ease-out
           ${checked
-            ? "border-0 bg-gradient-to-r from-red-700 to-red-500 shadow-[0_0_12px_rgba(220,38,38,0.4),0_0_24px_rgba(220,38,38,0.15)]"
-            : "border border-neutral-800/80 bg-white/[0.03]"
+            ? "bg-gradient-to-r from-red-700 to-red-500 shadow-[0_0_12px_rgba(220,38,38,0.4),0_0_24px_rgba(220,38,38,0.15)]"
+            : "bg-white/[0.03]"
           }
         `}
       >
