@@ -91,7 +91,7 @@ export default function PanelPage() {
               onKeyDown={(e) => e.key === "Enter" && handleLogin()}
               placeholder="Enter your key..."
               className="
-                w-full h-11 px-4 rounded-lg text-sm
+                w-full h-11 px-4 rounded-lg text-base
                 bg-white/[0.03] border border-white/[0.06]
                 text-white placeholder:text-white/20
                 outline-none backdrop-blur-sm
