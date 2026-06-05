@@ -15,9 +15,6 @@ interface DashboardProps {
 
 type Tab = "aim" | "trigger" | "settings";
 
-const PANEL_CLASS =
-  "relative overflow-hidden rounded-xl border border-white/5 bg-[var(--bg-card)]/90 p-6 shadow-[0_8px_40px_rgb(0_0_0/0.45),0_0_80px_rgb(var(--dynamic-accent-rgb)/0.04)] backdrop-blur-sm";
-
 export function Dashboard({ apiKey, wsUrl, onSessionLost }: DashboardProps) {
   const {
     config,
@@ -38,18 +35,25 @@ export function Dashboard({ apiKey, wsUrl, onSessionLost }: DashboardProps) {
   ];
 
   return (
-    <div className="mx-auto flex w-full max-w-lg flex-1 flex-col px-4 py-6">
-      <div className="mb-6 flex items-center justify-between">
-        <h1 className="bg-gradient-to-r from-[var(--accent)] to-[var(--text-primary)] bg-clip-text text-lg font-bold tracking-[0.2em] text-transparent">
-          WINSTREAK
+    <div className="relative mx-auto flex w-full max-w-lg flex-1 flex-col px-4 py-8">
+      {/* header */}
+      <div className="mb-8 flex items-center justify-between">
+        <h1 className="text-xl font-black tracking-tight">
+          <span className="bg-gradient-to-r from-red-500 to-red-700 bg-clip-text text-transparent">
+            WIN
+          </span>
+          <span className="bg-gradient-to-b from-white to-neutral-500 bg-clip-text text-transparent">
+            STREAK
+          </span>
         </h1>
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-5">
           <StatusDot active={cppOnline} label="Client" />
           <StatusDot active={connected} label="Relay" />
         </div>
       </div>
 
-      <div className="mb-5 flex gap-0 border-b border-white/5">
+      {/* tab bar */}
+      <div className="mb-6 flex rounded-xl bg-white/[0.02] backdrop-blur-xl border border-white/[0.05] p-1">
         {tabs.map((t) => {
           const active = tab === t.id;
           return (
@@ -58,36 +62,28 @@ export function Dashboard({ apiKey, wsUrl, onSessionLost }: DashboardProps) {
               type="button"
               onClick={() => setTab(t.id)}
               className={`
-                relative flex-1 pb-3 text-xs font-semibold uppercase tracking-widest transition-all duration-300
+                relative flex-1 rounded-lg py-2.5 text-[11px] font-bold uppercase tracking-[0.2em] transition-all duration-500
                 ${active
-                  ? "text-[var(--text-primary)]"
-                  : "text-[var(--text-muted)] hover:text-[var(--text-secondary)]"
+                  ? "bg-white/[0.05] text-white shadow-[0_0_20px_rgba(220,38,38,0.1)]"
+                  : "text-white/30 hover:text-white/60"
                 }
               `}
-              style={
-                active
-                  ? {
-                      borderBottom: "2px solid var(--dynamic-accent)",
-                      boxShadow: `0 6px 16px -4px rgb(var(--dynamic-accent-rgb) / 0.45)`,
-                    }
-                  : { borderBottom: "2px solid transparent" }
-              }
             >
+              {active && (
+                <span className="absolute inset-x-0 bottom-0 mx-auto h-px w-8 bg-gradient-to-r from-transparent via-red-500 to-transparent" />
+              )}
               {t.label}
             </button>
           );
         })}
       </div>
 
-      <div className={PANEL_CLASS}>
-        <div
-          className="pointer-events-none absolute inset-0 rounded-xl opacity-40"
-          style={{
-            background:
-              "radial-gradient(ellipse 80% 50% at 50% -20%, rgb(var(--dynamic-accent-rgb) / 0.12), transparent 70%)",
-          }}
-          aria-hidden
-        />
+      {/* main panel — glass container */}
+      <div className="relative overflow-hidden rounded-2xl bg-white/[0.02] backdrop-blur-xl border border-white/[0.05] p-6 shadow-[0_30px_80px_rgba(0,0,0,0.5)]">
+        {/* top-right corner glow */}
+        <div className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-red-600/[0.06] blur-[60px]" />
+        {/* bottom-left corner glow */}
+        <div className="pointer-events-none absolute -bottom-8 -left-8 h-32 w-32 rounded-full bg-red-700/[0.04] blur-[50px]" />
 
         <div className="relative">
           {tab === "aim" && (
@@ -215,8 +211,9 @@ export function Dashboard({ apiKey, wsUrl, onSessionLost }: DashboardProps) {
         </div>
       </div>
 
-      <div className="mt-5 text-center">
-        <span className="text-[10px] font-medium uppercase tracking-[0.25em] text-[var(--text-muted)]">
+      {/* status footer */}
+      <div className="mt-6 text-center">
+        <span className="text-[10px] font-medium uppercase tracking-[0.25em] text-white/25">
           {connected ? "Connected" : "Reconnecting…"} · WINSTREAK Relay
           {cppOnline ? " · Client live" : ""}
         </span>
@@ -229,16 +226,13 @@ function StatusDot({ active, label }: { active: boolean; label: string }) {
   return (
     <div className="flex items-center gap-1.5">
       <span
-        className={`h-1.5 w-1.5 rounded-full transition-all duration-500 ${
-          active ? "bg-[var(--success)]" : "bg-[var(--text-muted)]"
-        }`}
-        style={
+        className={`h-1.5 w-1.5 rounded-full transition-all duration-700 ${
           active
-            ? { boxShadow: "0 0 8px rgb(var(--dynamic-accent-rgb) / 0.7)" }
-            : undefined
-        }
+            ? "bg-emerald-400 shadow-[0_0_8px_rgba(16,185,129,0.7)]"
+            : "bg-white/20"
+        }`}
       />
-      <span className="text-[10px] font-medium uppercase tracking-wider text-[var(--label-muted)]">
+      <span className="text-[10px] font-semibold uppercase tracking-wider text-white/35">
         {label}
       </span>
     </div>

@@ -12,31 +12,31 @@ export function KeybindButton({ label, value, onChange }: KeybindButtonProps) {
   const displayName = VK_NAMES[value] || (value ? `0x${value.toString(16).toUpperCase()}` : "None");
 
   return (
-    <div className="border-b border-white/5 py-4 last:border-b-0">
-      <span className="mb-2 block text-xs font-semibold uppercase tracking-wider text-[var(--label-muted)]">
+    <div className="border-b border-white/[0.04] py-4 last:border-b-0">
+      <span className="mb-2 block text-[11px] font-semibold uppercase tracking-[0.15em] text-white/40">
         {label}
       </span>
       <select
         value={value}
         onChange={(e) => onChange(parseInt(e.target.value, 10))}
         className="
-          h-9 w-full cursor-pointer rounded-lg border border-white/10
-          bg-[var(--bg-primary)]/60 px-3 font-mono text-[12px]
-          text-[var(--text-primary)] outline-none transition-all
-          hover:border-white/20
-          focus:border-[var(--accent)] focus:shadow-[0_0_0_1px_rgb(var(--dynamic-accent-rgb)/0.4),0_0_16px_rgb(var(--dynamic-accent-rgb)/0.15)]
+          h-9 w-full cursor-pointer rounded-lg border border-white/[0.06]
+          bg-white/[0.02] px-3 font-mono text-[12px] text-white/80
+          outline-none backdrop-blur-sm transition-all duration-300
+          hover:border-white/10
+          focus:border-red-500/40 focus:shadow-[0_0_16px_rgba(220,38,38,0.12)]
         "
       >
-        <option value={0}>None</option>
+        <option value={0} className="bg-[#0a0a0a]">None</option>
         {Object.entries(VK_NAMES)
           .filter(([k]) => parseInt(k) !== 0)
           .map(([vk, name]) => (
-            <option key={vk} value={vk}>
+            <option key={vk} value={vk} className="bg-[#0a0a0a]">
               {name}
             </option>
           ))}
       </select>
-      <p className="mt-1.5 text-right font-mono text-[10px] text-[var(--text-muted)]">
+      <p className="mt-1.5 text-right font-mono text-[10px] text-white/25">
         {displayName}
       </p>
     </div>

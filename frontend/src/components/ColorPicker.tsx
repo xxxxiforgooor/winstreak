@@ -110,7 +110,6 @@ export function ColorPicker() {
     hsvRef.current = hsv;
   }, [hsv]);
 
-  // Sync only for external accent changes (e.g. hydration), not our own commits
   useEffect(() => {
     if (localUpdateRef.current) {
       localUpdateRef.current = false;
@@ -203,7 +202,7 @@ export function ColorPicker() {
   );
 
   return (
-    <div className="flex w-[200px] select-none flex-col gap-2 rounded-lg border border-[var(--border-default)] bg-[var(--bg-secondary)] p-2 shadow-lg">
+    <div className="flex w-[200px] select-none flex-col gap-2 rounded-xl border border-white/[0.06] bg-white/[0.02] p-2.5 shadow-[0_20px_60px_rgba(0,0,0,0.5)] backdrop-blur-xl">
       <div
         ref={svRef}
         onPointerDown={handleSvDown}
@@ -213,11 +212,11 @@ export function ColorPicker() {
         aria-valuemax={100}
         aria-valuenow={Math.round(hsv.v * 100)}
         tabIndex={0}
-        className="relative h-32 w-full cursor-crosshair touch-none rounded-md"
+        className="relative h-32 w-full cursor-crosshair touch-none rounded-lg"
         style={{ background: svBackground }}
       >
         <div
-          className="pointer-events-none absolute h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white shadow-[0_0_0_1px_rgba(0,0,0,0.6)]"
+          className="pointer-events-none absolute h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white shadow-[0_0_0_1px_rgba(0,0,0,0.6),0_0_8px_rgba(255,255,255,0.2)]"
           style={{ left: `${hsv.s * 100}%`, top: `${(1 - hsv.v) * 100}%` }}
         />
       </div>
@@ -242,8 +241,11 @@ export function ColorPicker() {
 
       <div className="flex items-center gap-2">
         <div
-          className="h-7 w-7 shrink-0 rounded-md border border-[var(--border-default)]"
-          style={{ background: accent }}
+          className="h-7 w-7 shrink-0 rounded-md border border-white/[0.08]"
+          style={{
+            background: accent,
+            boxShadow: `0 0 12px ${accent}40`,
+          }}
           aria-hidden
         />
         <input
@@ -256,10 +258,11 @@ export function ColorPicker() {
           }}
           aria-label="Accent hex value"
           className="
-            h-7 w-full rounded-md border border-[var(--border-default)]
-            bg-[var(--bg-primary)] px-2
-            text-[11px] font-mono uppercase tracking-wider text-[var(--text-primary)]
-            outline-none focus:border-[var(--text-primary)]
+            h-7 w-full rounded-md border border-white/[0.06]
+            bg-white/[0.03] px-2
+            text-[11px] font-mono uppercase tracking-wider text-white/80
+            outline-none backdrop-blur-sm transition-all duration-300
+            focus:border-red-500/40
           "
         />
       </div>

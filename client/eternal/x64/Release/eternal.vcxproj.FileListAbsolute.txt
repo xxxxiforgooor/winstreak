@@ -1,1 +1,2 @@
 C:\Users\arda\Desktop\orion\eternal\x64\Release\eternal.vcxproj.Up2Date
+C:\Users\arda\Desktop\winstreak\client\eternal\x64\Release\eternal.vcxproj.Up2Date

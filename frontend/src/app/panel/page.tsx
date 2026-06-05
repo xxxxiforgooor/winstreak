@@ -55,70 +55,84 @@ export default function PanelPage() {
   }
 
   return (
-    <div className="flex-1 flex items-center justify-center px-4">
+    <div className="flex flex-1 items-center justify-center px-4">
       <div className="w-full max-w-sm">
         {/* Logo */}
-        <div className="text-center mb-12">
-          <h1 className="bg-gradient-to-r from-[var(--accent)] to-[var(--text-primary)] bg-clip-text text-2xl font-bold tracking-[0.25em] text-transparent">
-            WINSTREAK
+        <div className="mb-14 text-center">
+          <h1 className="text-3xl font-black tracking-tight">
+            <span className="bg-gradient-to-r from-red-500 to-red-700 bg-clip-text text-transparent">
+              WIN
+            </span>
+            <span className="bg-gradient-to-b from-white to-neutral-500 bg-clip-text text-transparent">
+              STREAK
+            </span>
           </h1>
-          <p className="mt-2 text-[11px] font-medium uppercase tracking-[0.3em] text-[var(--label-muted)]">
+          <p className="mt-3 text-[10px] font-bold uppercase tracking-[0.35em] text-white/30">
             Remote Configuration
           </p>
         </div>
 
-        {/* Login Card */}
-        <div className="rounded-xl border border-white/5 bg-[var(--bg-card)]/90 p-6 shadow-[0_8px_40px_rgb(0_0_0/0.35),0_0_60px_rgb(var(--dynamic-accent-rgb)/0.04)] backdrop-blur-sm">
-          <label className="mb-3 block text-xs font-semibold uppercase tracking-wider text-[var(--label-muted)]">
-            API Key
-          </label>
-          <input
-            type="password"
-            value={apiKey}
-            onChange={(e) => {
-              setApiKey(e.target.value);
-              setError("");
-            }}
-            onKeyDown={(e) => e.key === "Enter" && handleLogin()}
-            placeholder="Enter your key..."
-            className="
-              w-full h-11 px-4 rounded-lg text-sm
-              bg-[var(--bg-primary)] border border-[var(--border-subtle)]
-              text-[var(--text-primary)] placeholder:text-[var(--text-muted)]
-              outline-none
-              focus:border-[var(--accent)] focus:shadow-[0_0_0_1px_var(--accent-dim)]
-              transition-all
-            "
-          />
+        {/* Login Card — glassmorphism */}
+        <div className="relative overflow-hidden rounded-2xl bg-white/[0.02] backdrop-blur-xl border border-white/[0.05] p-7 shadow-[0_30px_80px_rgba(0,0,0,0.5)]">
+          {/* subtle glow inside card */}
+          <div className="pointer-events-none absolute -right-8 -top-8 h-32 w-32 rounded-full bg-red-600/[0.06] blur-[50px]" />
 
-          {error && (
-            <p className="text-[12px] text-[var(--danger)] mt-3">{error}</p>
-          )}
+          <div className="relative">
+            <label className="mb-3 block text-[11px] font-bold uppercase tracking-[0.2em] text-white/40">
+              API Key
+            </label>
+            <input
+              type="password"
+              value={apiKey}
+              onChange={(e) => {
+                setApiKey(e.target.value);
+                setError("");
+              }}
+              onKeyDown={(e) => e.key === "Enter" && handleLogin()}
+              placeholder="Enter your key..."
+              className="
+                w-full h-11 px-4 rounded-lg text-sm
+                bg-white/[0.03] border border-white/[0.06]
+                text-white placeholder:text-white/20
+                outline-none backdrop-blur-sm
+                transition-all duration-500
+                focus:border-red-500/40 focus:shadow-[0_0_20px_rgba(220,38,38,0.1)]
+              "
+            />
 
-          <button
-            onClick={handleLogin}
-            disabled={loading}
-            className="
-              mt-5 h-10 w-full rounded-lg text-[13px] font-semibold uppercase tracking-wider
-              bg-[var(--accent)] text-[var(--bg-primary)]
-              transition-all duration-300
-              hover:shadow-[0_0_28px_rgb(var(--dynamic-accent-rgb)/0.45)]
-              disabled:cursor-not-allowed disabled:opacity-40
-            "
-            style={{ boxShadow: "0 0 20px rgb(var(--dynamic-accent-rgb) / 0.2)" }}
-          >
-            {loading ? (
-              <span className="inline-flex items-center gap-2">
-                <span className="w-3 h-3 border-2 border-[var(--bg-primary)] border-t-transparent rounded-full animate-spin" />
-                Connecting
-              </span>
-            ) : (
-              "Authenticate"
+            {error && (
+              <p className="mt-3 text-[12px] font-medium text-red-400">{error}</p>
             )}
-          </button>
+
+            <button
+              onClick={handleLogin}
+              disabled={loading}
+              className="
+                group relative mt-6 h-11 w-full overflow-hidden rounded-xl
+                bg-gradient-to-b from-red-600 to-red-800
+                text-[13px] font-black uppercase tracking-[0.15em] text-white
+                shadow-[inset_0_1px_1px_rgba(255,255,255,0.15),0_0_30px_rgba(220,38,38,0.25)]
+                transition-all duration-500
+                hover:shadow-[inset_0_1px_1px_rgba(255,255,255,0.25),0_0_50px_rgba(220,38,38,0.4)]
+                disabled:cursor-not-allowed disabled:opacity-40
+              "
+            >
+              <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-transparent via-white/5 to-white/10 opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+              <span className="relative">
+                {loading ? (
+                  <span className="inline-flex items-center gap-2">
+                    <span className="h-3 w-3 rounded-full border-2 border-white border-t-transparent animate-spin" />
+                    Connecting
+                  </span>
+                ) : (
+                  "Authenticate"
+                )}
+              </span>
+            </button>
+          </div>
         </div>
 
-        <p className="text-[10px] text-[var(--text-muted)] text-center mt-6 tracking-wide">
+        <p className="mt-8 text-center text-[10px] font-medium uppercase tracking-[0.2em] text-white/20">
           Secure WebSocket relay
         </p>
       </div>

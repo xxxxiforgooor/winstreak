@@ -8,8 +8,8 @@ interface ToggleProps {
 
 export function Toggle({ label, checked, onChange }: ToggleProps) {
   return (
-    <label className="group flex cursor-pointer items-center justify-between border-b border-white/5 py-4 last:border-b-0">
-      <span className="text-xs font-semibold uppercase tracking-wider text-[var(--label-muted)] transition-colors group-hover:text-[var(--text-secondary)]">
+    <label className="group flex cursor-pointer items-center justify-between border-b border-white/[0.04] py-4 last:border-b-0">
+      <span className="text-[11px] font-semibold uppercase tracking-[0.15em] text-white/40 transition-colors duration-300 group-hover:text-white/70">
         {label}
       </span>
       <button
@@ -18,27 +18,19 @@ export function Toggle({ label, checked, onChange }: ToggleProps) {
         aria-checked={checked}
         onClick={() => onChange(!checked)}
         className={`
-          relative h-[22px] w-11 rounded-full transition-all duration-300 ease-out
+          relative h-[22px] w-11 rounded-full transition-all duration-500 ease-out
           ${checked
-            ? "bg-[var(--accent)] shadow-[var(--accent-neon)]"
-            : "border border-white/10 bg-white/5"
+            ? "bg-gradient-to-r from-red-700 to-red-500 shadow-[0_0_12px_rgba(220,38,38,0.4),0_0_24px_rgba(220,38,38,0.15)]"
+            : "border border-white/[0.08] bg-white/[0.03]"
           }
         `}
-        style={
-          checked
-            ? {
-                boxShadow:
-                  "var(--accent-neon), 0 0 20px rgb(var(--dynamic-accent-rgb) / 0.35)",
-              }
-            : undefined
-        }
       >
         <span
           className={`
-            absolute top-[3px] h-4 w-4 rounded-full transition-all duration-300 ease-out
+            absolute top-[3px] h-4 w-4 rounded-full transition-all duration-500 ease-out
             ${checked
-              ? "left-[21px] bg-[var(--bg-primary)] shadow-[0_0_6px_rgb(0_0_0/0.4)]"
-              : "left-[3px] bg-[var(--text-muted)]"
+              ? "left-[21px] bg-white shadow-[0_0_6px_rgba(255,255,255,0.3)]"
+              : "left-[3px] bg-white/30"
             }
           `}
         />

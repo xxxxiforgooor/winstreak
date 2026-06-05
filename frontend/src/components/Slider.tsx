@@ -25,19 +25,21 @@ export function Slider({
   const display = `${value.toFixed(decimals)}${unit}`;
 
   return (
-    <div className="border-b border-white/5 py-4 last:border-b-0">
-      <span className="mb-3 block text-xs font-semibold uppercase tracking-wider text-[var(--label-muted)]">
+    <div className="border-b border-white/[0.04] py-4 last:border-b-0">
+      <span className="mb-3 block text-[11px] font-semibold uppercase tracking-[0.15em] text-white/40">
         {label}
       </span>
       <div className="flex items-center gap-3">
         <div className="relative flex h-6 flex-1 items-center">
-          <div className="pointer-events-none absolute inset-x-0 top-1/2 h-px -translate-y-1/2 rounded-full bg-white/10" />
+          {/* track bg */}
+          <div className="pointer-events-none absolute inset-x-0 top-1/2 h-[3px] -translate-y-1/2 rounded-full bg-white/[0.06]" />
+          {/* filled track */}
           <div
-            className="pointer-events-none absolute top-1/2 left-0 h-px -translate-y-1/2 rounded-full"
+            className="pointer-events-none absolute top-1/2 left-0 h-[3px] -translate-y-1/2 rounded-full"
             style={{
               width: `${pct}%`,
-              background: `linear-gradient(90deg, rgb(var(--dynamic-accent-rgb) / 0.35), var(--dynamic-accent))`,
-              boxShadow: `0 0 10px rgb(var(--dynamic-accent-rgb) / 0.25)`,
+              background: "linear-gradient(90deg, rgba(220,38,38,0.3), #dc2626)",
+              boxShadow: "0 0 12px rgba(220,38,38,0.25)",
             }}
           />
           <input
@@ -50,16 +52,8 @@ export function Slider({
             onChange={(e) => onChange(parseFloat(e.target.value))}
           />
         </div>
-        <span
-          className="
-            min-w-[3.5rem] shrink-0 rounded-md border border-white/10
-            bg-[var(--bg-primary)]/60 px-2.5 py-1 text-center
-            font-mono text-[11px] font-medium text-[var(--accent)]
-          "
-          style={{
-            boxShadow: `inset 0 1px 0 rgb(255 255 255 / 0.04), 0 0 14px rgb(var(--dynamic-accent-rgb) / 0.15)`,
-          }}
-        >
+        {/* value readout */}
+        <span className="min-w-[3.5rem] shrink-0 rounded-lg border border-white/[0.06] bg-white/[0.02] px-2.5 py-1 text-center font-mono text-[11px] font-medium text-red-400 backdrop-blur-sm shadow-[0_0_14px_rgba(220,38,38,0.1)]">
           {display}
         </span>
       </div>
