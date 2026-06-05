@@ -16,23 +16,28 @@ export function Toggle({ label, checked, onChange }: ToggleProps) {
         type="button"
         role="switch"
         aria-checked={checked}
-        onClick={() => onChange(!checked)}
+        onClick={(e) => {
+          onChange(!checked);
+          e.currentTarget.blur();
+        }}
+        style={{ WebkitTapHighlightColor: "transparent" }}
         className={`
-          relative h-[22px] w-11 rounded-full outline-none ring-0
+          relative h-[22px] w-11 rounded-full
+          outline-none focus:outline-none focus:ring-0 focus-visible:outline-none focus-visible:ring-0 focus:border-transparent
+          active:outline-none active:ring-0
           transition-all duration-500 ease-out
-          focus:outline-none focus:ring-0 focus-visible:outline-none
           ${checked
-            ? "bg-gradient-to-r from-red-700 to-red-500 shadow-[0_0_12px_rgba(220,38,38,0.4),0_0_24px_rgba(220,38,38,0.15)]"
-            : "border border-white/[0.08] bg-white/[0.03]"
+            ? "border-0 bg-gradient-to-r from-red-700 to-red-500 shadow-[0_0_12px_rgba(220,38,38,0.4),0_0_24px_rgba(220,38,38,0.15)]"
+            : "border border-neutral-800/80 bg-white/[0.03]"
           }
         `}
       >
         <span
           className={`
-            absolute top-[3px] h-4 w-4 rounded-full transition-all duration-500 ease-out
+            pointer-events-none absolute top-[3px] h-4 w-4 rounded-full transition-all duration-500 ease-out
             ${checked
-              ? "left-[21px] bg-white shadow-[0_0_6px_rgba(255,255,255,0.3)]"
-              : "left-[3px] bg-white/30"
+              ? "left-[21px] bg-neutral-100 shadow-[0_0_6px_rgba(220,38,38,0.35)]"
+              : "left-[3px] bg-neutral-500/50"
             }
           `}
         />
