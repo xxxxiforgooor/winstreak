@@ -19,9 +19,9 @@ export function AppChrome({ children }: { children: React.ReactNode }) {
       {showChrome && <Navbar />}
 
       {isPanel ? (
-        <main className="relative flex flex-1 flex-col min-h-0 bg-[#050505]">
+        <main className="relative flex min-h-0 w-full min-w-0 flex-1 flex-col overflow-x-hidden bg-[#050505]">
           {/* atmospheric layers — same as landing page */}
-          <div className="pointer-events-none fixed inset-0 z-0">
+          <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
             <div className={`absolute inset-0 ${GRID_BG}`} />
             <div className="absolute -right-40 -top-40 h-[700px] w-[700px] rounded-full bg-red-700/[0.07] blur-[140px]" />
             <div className="absolute -bottom-60 -left-40 h-[600px] w-[600px] rounded-full bg-red-800/[0.06] blur-[120px]" />
@@ -38,7 +38,7 @@ export function AppChrome({ children }: { children: React.ReactNode }) {
             />
           </div>
 
-          <div className="relative z-10 flex flex-1 flex-col min-h-0">
+          <div className="relative z-10 flex min-h-0 w-full min-w-0 flex-1 flex-col overflow-x-hidden">
             {children}
           </div>
         </main>

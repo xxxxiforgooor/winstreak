@@ -35,9 +35,9 @@ export function Dashboard({ apiKey, wsUrl, onSessionLost }: DashboardProps) {
   ];
 
   return (
-    <div className="relative mx-auto flex w-full max-w-lg flex-1 flex-col px-4 py-8">
+    <div className="relative mx-auto flex w-full min-w-0 max-w-lg flex-1 flex-col overflow-x-hidden px-3 py-4 sm:px-4 md:py-8">
       {/* header */}
-      <div className="mb-8 flex items-center justify-between">
+      <div className="mb-6 flex flex-col gap-3 sm:mb-8 sm:flex-row sm:items-center sm:justify-between">
         <h1 className="text-xl font-black tracking-tight">
           <span className="bg-gradient-to-r from-red-500 to-red-700 bg-clip-text text-transparent">
             WIN
@@ -46,14 +46,14 @@ export function Dashboard({ apiKey, wsUrl, onSessionLost }: DashboardProps) {
             STREAK
           </span>
         </h1>
-        <div className="flex items-center gap-5">
+        <div className="flex shrink-0 items-center gap-4 sm:gap-5">
           <StatusDot active={cppOnline} label="Client" />
           <StatusDot active={connected} label="Relay" />
         </div>
       </div>
 
       {/* tab bar */}
-      <div className="mb-6 flex rounded-xl bg-white/[0.02] backdrop-blur-xl border border-white/[0.05] p-1">
+      <div className="mb-4 flex min-w-0 overflow-x-auto rounded-xl border border-white/[0.05] bg-white/[0.02] p-1 backdrop-blur-xl [-ms-overflow-style:none] [scrollbar-width:none] md:mb-6 [&::-webkit-scrollbar]:hidden">
         {tabs.map((t) => {
           const active = tab === t.id;
           return (
@@ -62,7 +62,7 @@ export function Dashboard({ apiKey, wsUrl, onSessionLost }: DashboardProps) {
               type="button"
               onClick={() => setTab(t.id)}
               className={`
-                relative flex-1 rounded-lg py-2.5 text-[11px] font-bold uppercase tracking-[0.2em] transition-all duration-500
+                relative min-w-0 flex-1 whitespace-nowrap rounded-lg px-1 py-2 text-[10px] font-bold uppercase tracking-[0.1em] transition-all duration-500 sm:px-0 sm:py-2.5 sm:text-[11px] sm:tracking-[0.2em]
                 ${active
                   ? "bg-white/[0.05] text-white shadow-[0_0_20px_rgba(220,38,38,0.1)]"
                   : "text-white/30 hover:text-white/60"
@@ -79,7 +79,7 @@ export function Dashboard({ apiKey, wsUrl, onSessionLost }: DashboardProps) {
       </div>
 
       {/* main panel — glass container */}
-      <div className="relative overflow-hidden rounded-2xl bg-white/[0.02] backdrop-blur-xl border border-white/[0.05] p-6 shadow-[0_30px_80px_rgba(0,0,0,0.5)]">
+      <div className="relative overflow-hidden rounded-2xl border border-white/[0.05] bg-white/[0.02] p-4 shadow-[0_30px_80px_rgba(0,0,0,0.5)] backdrop-blur-xl sm:p-5 md:p-6">
         {/* top-right corner glow */}
         <div className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-red-600/[0.06] blur-[60px]" />
         {/* bottom-left corner glow */}
@@ -123,7 +123,7 @@ export function Dashboard({ apiKey, wsUrl, onSessionLost }: DashboardProps) {
                 max={0}
                 onChange={(v) => updateAimbot("offset_y", v, sliderOpts)}
               />
-              <div className="grid grid-cols-2 gap-x-3">
+              <div className="grid grid-cols-1 gap-x-3 gap-y-0 sm:grid-cols-2">
                 <KeybindButton
                   label="Key 1"
                   value={config.aimbot.key_1}
@@ -212,8 +212,8 @@ export function Dashboard({ apiKey, wsUrl, onSessionLost }: DashboardProps) {
       </div>
 
       {/* status footer */}
-      <div className="mt-6 text-center">
-        <span className="text-[10px] font-medium uppercase tracking-[0.25em] text-white/25">
+      <div className="mt-4 px-1 text-center sm:mt-6">
+        <span className="text-[9px] font-medium uppercase leading-relaxed tracking-[0.15em] text-white/25 sm:text-[10px] sm:tracking-[0.25em]">
           {connected ? "Connected" : "Reconnecting…"} · WINSTREAK Relay
           {cppOnline ? " · Client live" : ""}
         </span>

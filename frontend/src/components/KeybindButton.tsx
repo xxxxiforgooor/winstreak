@@ -12,7 +12,7 @@ export function KeybindButton({ label, value, onChange }: KeybindButtonProps) {
   const displayName = VK_NAMES[value] || (value ? `0x${value.toString(16).toUpperCase()}` : "None");
 
   return (
-    <div className="border-b border-white/[0.04] py-4 last:border-b-0">
+    <div className="min-w-0 border-b border-white/[0.04] py-3 last:border-b-0 sm:py-4">
       <span className="mb-2 block text-[11px] font-semibold uppercase tracking-[0.15em] text-white/40">
         {label}
       </span>

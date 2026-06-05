@@ -8,8 +8,8 @@ interface ToggleProps {
 
 export function Toggle({ label, checked, onChange }: ToggleProps) {
   return (
-    <label className="group flex cursor-pointer items-center justify-between border-b border-white/[0.04] py-4 last:border-b-0">
-      <span className="text-[11px] font-semibold uppercase tracking-[0.15em] text-white/40 transition-colors duration-300 group-hover:text-white/70">
+    <label className="group flex min-w-0 cursor-pointer flex-col gap-2.5 border-b border-white/[0.04] py-3 last:border-b-0 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:py-4">
+      <span className="min-w-0 break-words text-[11px] font-semibold uppercase tracking-[0.12em] text-white/40 transition-colors duration-300 group-hover:text-white/70 sm:flex-1 sm:tracking-[0.15em]">
         {label}
       </span>
       <button
@@ -22,7 +22,7 @@ export function Toggle({ label, checked, onChange }: ToggleProps) {
         }}
         style={{ WebkitTapHighlightColor: "transparent" }}
         className={`
-          relative h-[22px] w-11 rounded-full
+          relative h-[22px] w-11 shrink-0 self-end rounded-full sm:self-auto
           !outline-none !ring-0 !ring-transparent !border-transparent
           focus:!ring-0 focus:!outline-none focus-visible:!ring-0 focus-visible:!outline-none
           active:!outline-none active:!ring-0

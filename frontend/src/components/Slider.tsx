@@ -25,12 +25,12 @@ export function Slider({
   const display = `${value.toFixed(decimals)}${unit}`;
 
   return (
-    <div className="border-b border-white/[0.04] py-4 last:border-b-0">
-      <span className="mb-3 block text-[11px] font-semibold uppercase tracking-[0.15em] text-white/40">
+    <div className="min-w-0 border-b border-white/[0.04] py-3 last:border-b-0 sm:py-4">
+      <span className="mb-2 block break-words text-[11px] font-semibold uppercase tracking-[0.12em] text-white/40 sm:mb-3 sm:tracking-[0.15em]">
         {label}
       </span>
-      <div className="flex items-center gap-3">
-        <div className="relative flex h-6 flex-1 items-center">
+      <div className="flex min-w-0 items-center gap-2 sm:gap-3">
+        <div className="relative flex h-6 min-w-0 flex-1 items-center">
           {/* track bg */}
           <div className="pointer-events-none absolute inset-x-0 top-1/2 h-[3px] -translate-y-1/2 rounded-full bg-white/[0.06]" />
           {/* filled track */}
@@ -53,7 +53,7 @@ export function Slider({
           />
         </div>
         {/* value readout */}
-        <span className="min-w-[3.5rem] shrink-0 rounded-lg border border-white/[0.06] bg-white/[0.02] px-2.5 py-1 text-center font-mono text-[11px] font-medium text-red-400 backdrop-blur-sm shadow-[0_0_14px_rgba(220,38,38,0.1)]">
+        <span className="min-w-[2.75rem] shrink-0 rounded-lg border border-white/[0.06] bg-white/[0.02] px-2 py-1 text-center font-mono text-[10px] font-medium text-red-400 backdrop-blur-sm shadow-[0_0_14px_rgba(220,38,38,0.1)] sm:min-w-[3.5rem] sm:px-2.5 sm:text-[11px]">
           {display}
         </span>
       </div>

@@ -17,11 +17,11 @@ interface ColorCyclerProps {
 
 export function ColorCycler({ value, onChange }: ColorCyclerProps) {
   return (
-    <div className="border-b border-white/[0.04] py-4 last:border-b-0">
+    <div className="min-w-0 border-b border-white/[0.04] py-3 last:border-b-0 sm:py-4">
       <span className="mb-3 block text-[11px] font-semibold uppercase tracking-[0.15em] text-white/40">
         Fresnel Color
       </span>
-      <div className="flex flex-wrap items-center gap-2">
+      <div className="flex min-w-0 flex-wrap items-center gap-2">
         {CYCLE.map((color) => {
           const active = value === color;
           return (

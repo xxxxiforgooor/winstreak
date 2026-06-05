@@ -55,10 +55,10 @@ export default function PanelPage() {
   }
 
   return (
-    <div className="flex flex-1 items-center justify-center px-4">
-      <div className="w-full max-w-sm">
+    <div className="flex w-full min-w-0 flex-1 items-center justify-center overflow-x-hidden px-3 py-6 sm:px-4">
+      <div className="w-full min-w-0 max-w-sm">
         {/* Logo */}
-        <div className="mb-14 text-center">
+        <div className="mb-8 text-center md:mb-14">
           <h1 className="text-3xl font-black tracking-tight">
             <span className="bg-gradient-to-r from-red-500 to-red-700 bg-clip-text text-transparent">
               WIN
@@ -73,13 +73,13 @@ export default function PanelPage() {
         </div>
 
         {/* Login Card — glassmorphism */}
-        <div className="relative overflow-hidden rounded-2xl bg-white/[0.02] backdrop-blur-xl border border-white/[0.05] p-7 shadow-[0_30px_80px_rgba(0,0,0,0.5)]">
+        <div className="relative overflow-hidden rounded-2xl border border-white/[0.05] bg-white/[0.02] p-4 shadow-[0_30px_80px_rgba(0,0,0,0.5)] backdrop-blur-xl sm:p-6 md:p-7">
           {/* subtle glow inside card */}
           <div className="pointer-events-none absolute -right-8 -top-8 h-32 w-32 rounded-full bg-red-600/[0.06] blur-[50px]" />
 
           <div className="relative">
             <label className="mb-3 block text-[11px] font-bold uppercase tracking-[0.2em] text-white/40">
-              API Key
+              License Key
             </label>
             <input
               type="password"
@@ -132,8 +132,8 @@ export default function PanelPage() {
           </div>
         </div>
 
-        <p className="mt-8 text-center text-[10px] font-medium uppercase tracking-[0.2em] text-white/20">
-          Secure WebSocket relay
+        <p className="mt-6 text-center text-[10px] font-medium uppercase tracking-[0.15em] text-white/20 sm:mt-8 sm:tracking-[0.2em]">
+          discord.gg/winstreak
         </p>
       </div>
     </div>

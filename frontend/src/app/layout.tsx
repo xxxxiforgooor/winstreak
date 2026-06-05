@@ -31,7 +31,7 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} dark h-full antialiased`}
       suppressHydrationWarning
     >
-      <body className="flex min-h-screen flex-col bg-[#050505] text-white">
+      <body className="flex min-h-screen flex-col overflow-x-hidden bg-[#050505] text-white">
         <ThemeProvider>
           <SessionProvider>
             <AppChrome>{children}</AppChrome>
