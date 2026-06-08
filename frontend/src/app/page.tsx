@@ -140,7 +140,7 @@ function HoloCard() {
           <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent" />
 
           <div className="absolute inset-0 flex items-center justify-center px-4 py-3">
-            <div className="w-[70%] sm:w-[65%]"><MiniDashboard size="lg" /></div>
+            <div className="w-[85%] sm:w-[78%]"><MiniDashboard size="lg" /></div>
           </div>
 
           <div className="absolute bottom-3 right-3 flex items-center gap-1.5">
