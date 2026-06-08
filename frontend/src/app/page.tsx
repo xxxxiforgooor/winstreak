@@ -80,12 +80,11 @@ function MiniKeybind({ label, value }: { label: string; value: string }) {
   );
 }
 
-function MiniDashboard({ size = "sm" }: { size?: "sm" | "lg" }) {
-  const isLg = size === "lg";
+function MiniDashboard() {
   return (
-    <div className={`rounded-lg border border-white/[0.06] bg-black/60 backdrop-blur-md ${isLg ? "p-3 sm:p-4" : "p-2.5 sm:p-3"}`}>
+    <div className="rounded-lg border border-white/[0.06] bg-black/60 p-2.5 backdrop-blur-md sm:p-3">
       {/* tab bar */}
-      <div className={`mb-2 flex rounded-md bg-white/[0.03] p-[2px] ${isLg ? "mb-2.5" : ""}`}>
+      <div className="mb-2 flex rounded-md bg-white/[0.03] p-[2px]">
         {["Aim", "Trigger", "Settings"].map((t, i) => (
           <div
             key={t}
@@ -106,15 +105,6 @@ function MiniDashboard({ size = "sm" }: { size?: "sm" | "lg" }) {
       <MiniSlider label="Vertical FOV" pct="58%" />
       <MiniSlider label="Aim Speed" pct="45%" />
       <MiniSlider label="Bone Offset" pct="33%" />
-      {isLg && (
-        <>
-          <div className="mt-0.5 grid grid-cols-2 gap-x-1.5">
-            <MiniKeybind label="Key 1" value="RMB" />
-            <MiniKeybind label="Key 2" value="None" />
-          </div>
-          <MiniToggle label="Mode: Hold" on={false} />
-        </>
-      )}
     </div>
   );
 }
@@ -140,7 +130,7 @@ function HoloCard() {
           <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent" />
 
           <div className="absolute inset-0 flex items-center justify-center px-4 py-3">
-            <div className="w-[85%] sm:w-[78%]"><MiniDashboard size="lg" /></div>
+            <div className="w-[70%] sm:w-[62%]"><MiniDashboard /></div>
           </div>
 
           <div className="absolute bottom-3 right-3 flex items-center gap-1.5">
@@ -228,7 +218,7 @@ function TierCard({
           <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
 
           <div className="absolute inset-0 flex items-center justify-center px-3 py-2">
-            <div className="w-[68%] sm:w-[62%]"><MiniDashboard size="sm" /></div>
+            <div className="w-[68%] sm:w-[62%]"><MiniDashboard /></div>
           </div>
 
           <div className="absolute bottom-2 right-3 text-[7px] font-medium uppercase tracking-[0.15em] text-white/20">
