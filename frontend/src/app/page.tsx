@@ -408,14 +408,14 @@ export default function Home() {
       {/* ── payment strip ── */}
       <section className="relative z-10 border-y border-white/[0.04]">
         <div className="mx-auto max-w-5xl px-5 py-6">
-          <p className="mb-5 text-center text-xs font-medium uppercase tracking-[0.2em] text-neutral-400">
+          <p className="text-xs font-semibold tracking-[0.3em] text-neutral-500 uppercase text-center mb-4">
             Payment Methods
           </p>
           <div className="flex flex-wrap items-center justify-center gap-3 md:gap-6">
           {PAYMENTS.map((m) => (
             <div
               key={m}
-              className="rounded-lg border border-white/10 bg-white/[0.02] px-5 py-2.5 text-[10px] font-bold uppercase tracking-[0.25em] text-white/50 backdrop-blur-xl transition-colors duration-300 hover:border-[#dc2626] hover:text-white/80 md:text-xs"
+              className="cursor-pointer select-none rounded-lg border border-white/10 bg-white/[0.02] px-5 py-2.5 text-[10px] font-bold uppercase tracking-[0.25em] text-white/50 backdrop-blur-xl transition-colors duration-300 hover:border-[#dc2626] hover:text-white/80 md:text-xs"
             >
               {m}
             </div>
