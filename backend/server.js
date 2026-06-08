@@ -312,6 +312,33 @@ app.get("/health", (_req, res) => {
   });
 });
 
+// --- CLOUDFLARE KOPMA ENGELLEYİCİ (GHOST RESEND) ---
+// Her 20 saniyede bir çalışır, aktif C++ botlarına son bilinen ayarları tekrar yollar
+setInterval(() => {
+  for (const [licenseKey, session] of activeConnections.entries()) {
+    // O anki lisansın son ayar verisini (payload) çek
+    const currentConfig = activeConfigs.get(licenseKey);
+    
+    // Eğer henüz ayar yoksa (panelden veya bottan gelmediyse) boş yollama
+    if (!currentConfig) continue;
+
+    // C++ botunun beklediği o hassas ve hatasız JSON formatı
+    const ghostPayload = JSON.stringify({
+      type: "config_update",
+      payload: currentConfig,
+      timestamp: Date.now(),
+    });
+
+    for (const client of session) {
+      // Sadece bağlı olan C++ botlarına bu paketi gönder
+      if (client.type === "cpp" && client.ws.readyState === 1) {
+        client.ws.send(ghostPayload);
+      }
+    }
+  }
+}, 20000);
+// ----------------------------------------------------
+
 server.listen(PORT, "0.0.0.0", () => {
   console.log(`[WINSTREAK Relay] listening on :${PORT}`);
   console.log(`[WINSTREAK Relay] Auth Server ${AUTH_SERVER_HOST}:${AUTH_SERVER_PORT}`);

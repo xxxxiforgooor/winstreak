@@ -6,9 +6,9 @@ import { ChevronRight, Heart, X } from "lucide-react";
 const DISCORD_URL = "https://discord.gg/winstreakers";
 
 const TIERS: readonly { id: string; title: string; price: string; popular?: boolean }[] = [
-  { id: "7d", title: "WS Aimbot — 7 DAYS", price: "25€" },
-  { id: "30d", title: "WS Aimbot — 30 DAYS", price: "50€", popular: true },
-  { id: "lifetime", title: "WS Aimbot — LIFETIME", price: "100€" },
+  { id: "7d", title: "WS Aimbot — 7 DAYS", price: "$20" },
+  { id: "30d", title: "WS Aimbot — 30 DAYS", price: "$45", popular: true },
+  { id: "lifetime", title: "WS Aimbot — LIFETIME", price: "$90" },
 ];
 
 const FAQS = [
@@ -128,7 +128,7 @@ function HoloCard() {
               Price:
             </span>
             <span className="text-2xl font-black tracking-tight text-white">
-              50€
+              $45
             </span>
           </div>
 
@@ -302,31 +302,35 @@ export default function Home() {
 
       {/* ── navbar ── */}
       <header className="sticky top-0 z-50 border-b border-white/[0.04] bg-[#050505]/60 backdrop-blur-2xl">
-        <nav className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 md:px-8">
-          <a href="#" className="shrink-0 text-lg font-black tracking-tight md:text-xl">
+        <nav className="relative mx-auto flex max-w-7xl items-center justify-between px-5 py-4 md:px-8">
+          <a href="#" className="relative z-10 shrink-0 text-lg font-black tracking-tight md:text-xl">
             <span className="bg-gradient-to-r from-red-500 to-red-700 bg-clip-text text-transparent">
               WIN
             </span>
             <span className="text-white">STREAK</span>
           </a>
 
-          <div className="hidden items-center gap-8 md:flex">
-            {["Home", "Product", "Terms of Service"].map((l) => (
-              <a
-                key={l}
-                href={l === "Product" ? "#pricing" : "#"}
-                className="text-[11px] font-semibold uppercase tracking-[0.2em] text-white/50 transition-colors duration-300 hover:text-white"
-              >
-                {l}
-              </a>
-            ))}
+          <div className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center rounded-full border border-white/[0.06] bg-white/[0.02] p-1 backdrop-blur-xl">
+            <a
+              href="#"
+              className="rounded-full px-4 py-1.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-white/50 transition-all duration-300 hover:bg-white/[0.04] hover:text-white md:px-5 md:text-[11px]"
+            >
+              Home
+            </a>
+            <span className="h-3 w-px bg-white/10" aria-hidden="true" />
+            <a
+              href="#pricing"
+              className="rounded-full px-4 py-1.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-white/50 transition-all duration-300 hover:bg-white/[0.04] hover:text-white md:px-5 md:text-[11px]"
+            >
+              Product
+            </a>
           </div>
 
           <a
             href={DISCORD_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="shrink-0 rounded-full border border-red-600/50 bg-red-600/[0.06] px-5 py-2 text-[10px] font-bold uppercase tracking-widest text-white/90 backdrop-blur-sm transition-all duration-500 hover:border-red-500/80 hover:bg-red-600/15 hover:shadow-[0_0_30px_rgba(220,38,38,0.25)] md:text-xs"
+            className="relative z-10 shrink-0 rounded-full border border-red-600/50 bg-red-600/[0.06] px-5 py-2 text-[10px] font-bold uppercase tracking-widest text-white/90 backdrop-blur-sm transition-all duration-500 hover:border-red-500/80 hover:bg-red-600/15 hover:shadow-[0_0_30px_rgba(220,38,38,0.25)] md:text-xs"
           >
             Join Discord
           </a>
