@@ -46,18 +46,88 @@ function Badge() {
   );
 }
 
+function MiniToggle({ label, on }: { label: string; on: boolean }) {
+  return (
+    <div className="flex items-center justify-between py-[3px]">
+      <span className="text-[6px] font-semibold uppercase tracking-[0.1em] text-white/35 sm:text-[7px]">{label}</span>
+      <div className={`h-[8px] w-[16px] rounded-full ${on ? "bg-gradient-to-r from-red-700 to-red-500 shadow-[0_0_4px_rgba(220,38,38,0.4)]" : "bg-white/[0.06]"}`}>
+        <div className={`h-[6px] w-[6px] translate-y-[1px] rounded-full transition-all ${on ? "translate-x-[9px] bg-white" : "translate-x-[1px] bg-white/30"}`} />
+      </div>
+    </div>
+  );
+}
+
+function MiniSlider({ label, pct }: { label: string; pct: string }) {
+  return (
+    <div className="flex items-center justify-between gap-1.5 py-[3px]">
+      <span className="text-[6px] font-medium text-white/35 sm:text-[7px]">{label}</span>
+      <div className="h-[2px] flex-1 max-w-[60px] rounded-full bg-white/[0.06] sm:max-w-[70px]">
+        <div
+          className="h-full rounded-full bg-gradient-to-r from-red-700 to-red-500 shadow-[0_0_4px_rgba(220,38,38,0.2)]"
+          style={{ width: pct }}
+        />
+      </div>
+    </div>
+  );
+}
+
+function MiniKeybind({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="flex items-center justify-between py-[3px]">
+      <span className="text-[6px] font-medium text-white/35 sm:text-[7px]">{label}</span>
+      <span className="rounded bg-white/[0.04] px-1.5 py-[1px] font-mono text-[5px] text-white/30 sm:text-[6px]">{value}</span>
+    </div>
+  );
+}
+
+function MiniDashboard({ size = "sm" }: { size?: "sm" | "lg" }) {
+  const isLg = size === "lg";
+  return (
+    <div className={`rounded-lg border border-white/[0.06] bg-black/60 backdrop-blur-md ${isLg ? "p-3 sm:p-4" : "p-2.5 sm:p-3"}`}>
+      {/* tab bar */}
+      <div className={`mb-2 flex rounded-md bg-white/[0.03] p-[2px] ${isLg ? "mb-2.5" : ""}`}>
+        {["Aim", "Trigger", "Settings"].map((t, i) => (
+          <div
+            key={t}
+            className={`flex-1 rounded py-[2px] text-center text-[5px] font-bold uppercase tracking-[0.1em] sm:text-[6px] ${
+              i === 0
+                ? "bg-white/[0.06] text-white/80 shadow-[0_0_6px_rgba(220,38,38,0.08)]"
+                : "text-white/20"
+            }`}
+          >
+            {t}
+          </div>
+        ))}
+      </div>
+
+      {/* aim tab content */}
+      <MiniToggle label="Aimbot" on={true} />
+      <MiniSlider label="Horizontal FOV" pct="72%" />
+      <MiniSlider label="Vertical FOV" pct="58%" />
+      <MiniSlider label="Aim Speed" pct="45%" />
+      <MiniSlider label="Bone Offset" pct="33%" />
+      {isLg && (
+        <>
+          <div className="mt-0.5 grid grid-cols-2 gap-x-1.5">
+            <MiniKeybind label="Key 1" value="RMB" />
+            <MiniKeybind label="Key 2" value="None" />
+          </div>
+          <MiniToggle label="Mode: Hold" on={false} />
+        </>
+      )}
+    </div>
+  );
+}
+
 function HoloCard() {
   return (
     <div className="group relative">
-      {/* outer glow */}
       <div className="absolute -inset-px rounded-2xl bg-gradient-to-b from-red-600/20 via-transparent to-transparent opacity-0 blur-sm transition-opacity duration-700 group-hover:opacity-100" />
 
       <div className={`${GLASS} relative overflow-hidden shadow-[0_30px_80px_rgba(0,0,0,0.6)]`}>
-        {/* corner scanline */}
         <div className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-red-600/10 blur-[60px]" />
         <div className="pointer-events-none absolute -bottom-6 -left-6 h-32 w-32 rounded-full bg-red-700/8 blur-[50px]" />
 
-        {/* image area */}
         <div className="relative aspect-[16/10] w-full overflow-hidden">
           <div
             className="absolute inset-0"
@@ -69,38 +139,10 @@ function HoloCard() {
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_65%_45%,rgba(220,38,38,0.35),transparent_70%)]" />
           <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent" />
 
-          {/* fake interface overlay */}
-          <div className="absolute left-3 top-3 w-[60%] rounded-lg border border-white/[0.06] bg-black/60 p-3 backdrop-blur-md sm:left-5 sm:top-5 sm:p-4">
-            <div className="mb-2.5 flex items-center gap-2">
-              <span className="h-1.5 w-1.5 rounded-full bg-red-500 shadow-[0_0_6px_rgba(220,38,38,0.8)]" />
-              <span className="text-[9px] font-bold uppercase tracking-[0.25em] text-red-500/90">
-                Aimbot
-              </span>
-            </div>
-            {[
-              { l: "Horizontal FOV", w: "72%" },
-              { l: "Vertical FOV", w: "58%" },
-              { l: "Aim Speed", w: "45%" },
-              { l: "Bone Offset", w: "30%" },
-            ].map((r) => (
-              <div
-                key={r.l}
-                className="mb-1.5 flex items-center justify-between gap-2"
-              >
-                <span className="text-[7px] font-medium text-white/50 sm:text-[8px]">
-                  {r.l}
-                </span>
-                <div className="h-[3px] flex-1 max-w-[70px] rounded-full bg-white/[0.06]">
-                  <div
-                    className="h-full rounded-full bg-gradient-to-r from-red-700 to-red-500"
-                    style={{ width: r.w }}
-                  />
-                </div>
-              </div>
-            ))}
+          <div className="absolute left-3 top-3 w-[65%] sm:left-5 sm:top-5 sm:w-[60%]">
+            <MiniDashboard size="lg" />
           </div>
 
-          {/* floating tag */}
           <div className="absolute bottom-3 right-3 flex items-center gap-1.5">
             <span className="inline-block h-1 w-1 rounded-full bg-red-500 shadow-[0_0_4px_rgba(220,38,38,0.9)]" />
             <span className="text-[8px] font-semibold uppercase tracking-[0.2em] text-white/25">
@@ -109,7 +151,6 @@ function HoloCard() {
           </div>
         </div>
 
-        {/* content */}
         <div className="relative space-y-3 p-5 sm:p-6">
           <div className="flex items-start justify-between gap-3">
             <div>
@@ -169,7 +210,6 @@ function TierCard({
           </div>
         )}
 
-        {/* image */}
         <div className="relative aspect-[16/10] w-full overflow-hidden">
           <div
             className="absolute inset-0"
@@ -187,32 +227,8 @@ function TierCard({
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
 
-          {/* mini interface */}
-          <div className="absolute left-3 top-3 w-[55%] rounded-lg border border-white/[0.06] bg-black/50 p-2.5 backdrop-blur-md sm:left-4 sm:top-4 sm:p-3">
-            <div className="mb-2 flex items-center gap-1.5">
-              <span className="h-1 w-1 rounded-full bg-red-500 shadow-[0_0_4px_rgba(220,38,38,0.8)]" />
-              <span className="text-[7px] font-bold uppercase tracking-[0.2em] text-red-500/80 sm:text-[8px]">
-                Aimbot
-              </span>
-            </div>
-            {[
-              { l: "FOV", w: "65%" },
-              { l: "Speed", w: "50%" },
-              { l: "Trigger", w: "40%" },
-            ].map((r) => (
-              <div
-                key={r.l}
-                className="mb-1 flex items-center justify-between gap-2"
-              >
-                <span className="text-[7px] text-white/40">{r.l}</span>
-                <div className="h-[2px] flex-1 max-w-[50px] rounded-full bg-white/[0.06]">
-                  <div
-                    className="h-full rounded-full bg-gradient-to-r from-red-700 to-red-500"
-                    style={{ width: r.w }}
-                  />
-                </div>
-              </div>
-            ))}
+          <div className="absolute left-3 top-3 w-[60%] sm:left-4 sm:top-4 sm:w-[55%]">
+            <MiniDashboard size="sm" />
           </div>
 
           <div className="absolute bottom-2 right-3 text-[7px] font-medium uppercase tracking-[0.15em] text-white/20">
@@ -220,7 +236,6 @@ function TierCard({
           </div>
         </div>
 
-        {/* body */}
         <div className="flex flex-1 flex-col p-5 sm:p-6">
           <h3 className="text-sm font-extrabold uppercase tracking-wide text-white sm:text-base">
             {title}
