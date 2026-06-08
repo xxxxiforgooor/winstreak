@@ -15,6 +15,14 @@ interface DashboardProps {
 
 type Tab = "aim" | "trigger" | "settings";
 
+const BONE_OFFSET_STEPS = [-3, -5, -7] as const;
+
+const BONE_OFFSET_LABELS: Record<(typeof BONE_OFFSET_STEPS)[number], string> = {
+  [-3]: "HEAD",
+  [-5]: "NECK",
+  [-7]: "CHEST",
+};
+
 export function Dashboard({ apiKey, wsUrl, onSessionLost }: DashboardProps) {
   const {
     config,
@@ -119,8 +127,10 @@ export function Dashboard({ apiKey, wsUrl, onSessionLost }: DashboardProps) {
               <Slider
                 label="Bone Offset"
                 value={config.aimbot.offset_y}
-                min={-7}
-                max={0}
+                steps={[...BONE_OFFSET_STEPS]}
+                formatLabel={(v) =>
+                  BONE_OFFSET_LABELS[v as (typeof BONE_OFFSET_STEPS)[number]] ?? "HEAD"
+                }
                 onChange={(v) => updateAimbot("offset_y", v, sliderOpts)}
               />
               <div className="grid grid-cols-1 gap-x-3 gap-y-0 sm:grid-cols-2">
