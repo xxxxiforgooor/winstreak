@@ -408,9 +408,18 @@ export default function Home() {
       {/* ── payment strip ── */}
       <section className="relative z-10 border-y border-white/[0.04]">
         <div className="mx-auto max-w-5xl px-5 py-6">
-          <p className="text-xs font-semibold tracking-[0.3em] text-neutral-500 uppercase text-center mb-4">
-            Payment Methods
-          </p>
+          <div className="mb-8 text-center">
+            <div className="flex items-center justify-center">
+              <span className="h-[1px] w-12 bg-gradient-to-r from-transparent to-red-600/40" />
+              <span className="text-[10px] sm:text-xs font-bold tracking-[0.3em] text-neutral-400 uppercase mx-4">
+                WINSTREAK.DEV
+              </span>
+              <span className="h-[1px] w-12 bg-gradient-to-l from-transparent to-red-600/40" />
+            </div>
+            <h2 className="mt-2 text-3xl md:text-5xl font-black uppercase tracking-tight text-transparent bg-clip-text bg-gradient-to-b from-red-500 to-red-900">
+              Payment Methods
+            </h2>
+          </div>
           <div className="flex flex-wrap items-center justify-center gap-3 md:gap-6">
           {PAYMENTS.map((m) => (
             <div
