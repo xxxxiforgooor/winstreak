@@ -15,12 +15,11 @@ interface DashboardProps {
 
 type Tab = "aim" | "trigger" | "settings";
 
-const BONE_OFFSET_STEPS = [-3, -5, -7] as const;
+const BONE_OFFSET_STEPS = [-4, -7] as const;
 
 const BONE_OFFSET_LABELS: Record<(typeof BONE_OFFSET_STEPS)[number], string> = {
-  [-3]: "HEAD",
-  [-5]: "NECK",
-  [-7]: "CHEST",
+  [-4]: "HEAD",
+  [-7]: "NECK",
 };
 
 export function Dashboard({ apiKey, wsUrl, onSessionLost }: DashboardProps) {
