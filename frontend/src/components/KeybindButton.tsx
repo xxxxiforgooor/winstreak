@@ -24,7 +24,7 @@ export function KeybindButton({ label, value, onChange }: KeybindButtonProps) {
           bg-white/[0.02] px-3 font-mono text-[12px] text-white/80
           outline-none backdrop-blur-sm transition-all duration-300
           hover:border-white/10
-          focus:border-red-500/40 focus:shadow-[0_0_16px_rgba(220,38,38,0.12)]
+          focus:border-[#e040ff]/40 focus:shadow-[0_0_16px_rgba(145,81,253,0.12)]
         "
       >
         <option value={0} className="bg-[#0a0a0a]">None</option>

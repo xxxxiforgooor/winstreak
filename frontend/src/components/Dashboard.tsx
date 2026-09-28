@@ -47,11 +47,8 @@ export function Dashboard({ apiKey, wsUrl, onSessionLost }: DashboardProps) {
       {/* header */}
       <div className="mb-6 flex flex-col gap-3 sm:mb-8 sm:flex-row sm:items-center sm:justify-between">
         <h1 className="text-xl font-black tracking-tight">
-          <span className="bg-gradient-to-r from-red-500 to-red-700 bg-clip-text text-transparent">
-            WIN
-          </span>
-          <span className="bg-gradient-to-b from-white to-neutral-500 bg-clip-text text-transparent">
-            STREAK
+          <span className="bg-gradient-to-r from-[#e040ff] to-[#5555ff] bg-clip-text text-transparent">
+            ETERNAL
           </span>
         </h1>
         <div className="flex shrink-0 items-center gap-4 sm:gap-5">
@@ -72,13 +69,13 @@ export function Dashboard({ apiKey, wsUrl, onSessionLost }: DashboardProps) {
               className={`
                 relative min-w-0 flex-1 whitespace-nowrap rounded-lg px-1 py-2 text-[10px] font-bold uppercase tracking-[0.1em] transition-all duration-500 sm:px-0 sm:py-2.5 sm:text-[11px] sm:tracking-[0.2em]
                 ${active
-                  ? "bg-white/[0.05] text-white shadow-[0_0_20px_rgba(220,38,38,0.1)]"
+                  ? "bg-white/[0.05] text-white shadow-[0_0_20px_rgba(145,81,253,0.1)]"
                   : "text-white/30 hover:text-white/60"
                 }
               `}
             >
               {active && (
-                <span className="absolute inset-x-0 bottom-0 mx-auto h-px w-8 bg-gradient-to-r from-transparent via-red-500 to-transparent" />
+                <span className="absolute inset-x-0 bottom-0 mx-auto h-px w-8 bg-gradient-to-r from-transparent via-[#e040ff] to-transparent" />
               )}
               {t.label}
             </button>
@@ -89,9 +86,9 @@ export function Dashboard({ apiKey, wsUrl, onSessionLost }: DashboardProps) {
       {/* main panel — glass container */}
       <div className="relative overflow-hidden rounded-2xl border border-white/[0.05] bg-white/[0.02] p-4 shadow-[0_30px_80px_rgba(0,0,0,0.5)] backdrop-blur-xl sm:p-5 md:p-6">
         {/* top-right corner glow */}
-        <div className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-red-600/[0.06] blur-[60px]" />
+        <div className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-[#9151fd]/[0.06] blur-[60px]" />
         {/* bottom-left corner glow */}
-        <div className="pointer-events-none absolute -bottom-8 -left-8 h-32 w-32 rounded-full bg-red-700/[0.04] blur-[50px]" />
+        <div className="pointer-events-none absolute -bottom-8 -left-8 h-32 w-32 rounded-full bg-[#6366f1]/[0.04] blur-[50px]" />
 
         <div className="relative">
           {tab === "aim" && (
@@ -224,7 +221,7 @@ export function Dashboard({ apiKey, wsUrl, onSessionLost }: DashboardProps) {
       {/* status footer */}
       <div className="mt-4 px-1 text-center sm:mt-6">
         <span className="text-[9px] font-medium uppercase leading-relaxed tracking-[0.15em] text-white/25 sm:text-[10px] sm:tracking-[0.25em]">
-          {connected ? "Connected" : "Reconnecting…"} · WINSTREAK Relay
+          {connected ? "Connected" : "Reconnecting…"} · ETERNAL Relay
           {cppOnline ? " · Client live" : ""}
         </span>
       </div>

@@ -16,8 +16,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "WINSTREAK",
-  description: "WINSTREAK remote configuration dashboard",
+  title: "ETERNAL",
+  description: "ETERNAL remote configuration dashboard",
 };
 
 export const viewport: Viewport = {

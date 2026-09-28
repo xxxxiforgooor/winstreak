@@ -32,7 +32,7 @@ export function ColorCycler({ value, onChange }: ColorCyclerProps) {
               className={`
                 flex items-center gap-2 rounded-lg border px-3.5 py-2 font-mono text-[12px] transition-all duration-500
                 ${active
-                  ? "border-white/[0.08] bg-white/[0.04] shadow-[0_0_20px_rgba(220,38,38,0.06)] backdrop-blur-sm"
+                  ? "border-white/[0.08] bg-white/[0.04] shadow-[0_0_20px_rgba(145,81,253,0.06)] backdrop-blur-sm"
                   : "border-transparent bg-transparent opacity-35 hover:border-white/[0.05] hover:opacity-60"
                 }
               `}

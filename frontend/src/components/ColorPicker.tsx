@@ -262,7 +262,7 @@ export function ColorPicker() {
             bg-white/[0.03] px-2
             text-[11px] font-mono uppercase tracking-wider text-white/80
             outline-none backdrop-blur-sm transition-all duration-300
-            focus:border-red-500/40
+            focus:border-[#e040ff]/40
           "
         />
       </div>

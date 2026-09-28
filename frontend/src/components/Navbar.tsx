@@ -23,7 +23,7 @@ export function Navbar() {
             <span className="truncate text-[13px] font-bold bg-gradient-to-b from-white to-neutral-400 bg-clip-text text-transparent">
               User
             </span>
-            <span className="truncate text-[11px] font-semibold text-red-500">
+            <span className="truncate text-[11px] font-semibold text-[#c084fc]">
               Rank: Customer
             </span>
             <span className="truncate text-[10px] text-white/30">

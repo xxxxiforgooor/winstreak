@@ -11,7 +11,7 @@ import {
   type ReactNode,
 } from "react";
 
-const DEFAULT_ACCENT = "#dc2626";
+const DEFAULT_ACCENT = "#9151fd";
 const STORAGE_KEY = "winstreak-accent";
 
 type AccentContextValue = {

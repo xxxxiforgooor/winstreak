@@ -28,7 +28,7 @@ export function Toggle({ label, checked, onChange }: ToggleProps) {
           active:!outline-none active:!ring-0
           transition-all duration-500 ease-out
           ${checked
-            ? "bg-gradient-to-r from-red-700 to-red-500 shadow-[0_0_12px_rgba(220,38,38,0.4),0_0_24px_rgba(220,38,38,0.15)]"
+            ? "bg-gradient-to-r from-[#6366f1] to-[#e040ff] shadow-[0_0_12px_rgba(145,81,253,0.4),0_0_24px_rgba(145,81,253,0.15)]"
             : "bg-white/[0.03]"
           }
         `}
@@ -37,7 +37,7 @@ export function Toggle({ label, checked, onChange }: ToggleProps) {
           className={`
             pointer-events-none absolute top-[3px] h-4 w-4 rounded-full transition-all duration-500 ease-out
             ${checked
-              ? "left-[21px] bg-neutral-100 shadow-[0_0_6px_rgba(220,38,38,0.35)]"
+              ? "left-[21px] bg-neutral-100 shadow-[0_0_6px_rgba(145,81,253,0.35)]"
               : "left-[3px] bg-neutral-500/50"
             }
           `}

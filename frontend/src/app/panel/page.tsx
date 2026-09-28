@@ -60,11 +60,8 @@ export default function PanelPage() {
         {/* Logo */}
         <div className="mb-8 text-center md:mb-14">
           <h1 className="text-3xl font-black tracking-tight">
-            <span className="bg-gradient-to-r from-red-500 to-red-700 bg-clip-text text-transparent">
-              WIN
-            </span>
-            <span className="bg-gradient-to-b from-white to-neutral-500 bg-clip-text text-transparent">
-              STREAK
+            <span className="bg-gradient-to-r from-[#e040ff] to-[#5555ff] bg-clip-text text-transparent">
+              ETERNAL
             </span>
           </h1>
           <p className="mt-3 text-[10px] font-bold uppercase tracking-[0.35em] text-white/30">
@@ -75,7 +72,7 @@ export default function PanelPage() {
         {/* Login Card — glassmorphism */}
         <div className="relative overflow-hidden rounded-2xl border border-white/[0.05] bg-white/[0.02] p-4 shadow-[0_30px_80px_rgba(0,0,0,0.5)] backdrop-blur-xl sm:p-6 md:p-7">
           {/* subtle glow inside card */}
-          <div className="pointer-events-none absolute -right-8 -top-8 h-32 w-32 rounded-full bg-red-600/[0.06] blur-[50px]" />
+          <div className="pointer-events-none absolute -right-8 -top-8 h-32 w-32 rounded-full bg-[#9151fd]/[0.06] blur-[50px]" />
 
           <div className="relative">
             <label className="mb-3 block text-[11px] font-bold uppercase tracking-[0.2em] text-white/40">
@@ -96,7 +93,7 @@ export default function PanelPage() {
                 text-white placeholder:text-white/20
                 outline-none backdrop-blur-sm
                 transition-all duration-500
-                focus:border-red-500/40 focus:shadow-[0_0_20px_rgba(220,38,38,0.1)]
+                focus:border-[#e040ff]/40 focus:shadow-[0_0_20px_rgba(145,81,253,0.1)]
               "
             />
 
@@ -109,11 +106,11 @@ export default function PanelPage() {
               disabled={loading}
               className="
                 group relative mt-6 h-11 w-full overflow-hidden rounded-xl
-                bg-gradient-to-b from-red-600 to-red-800
+                bg-gradient-to-b from-[#9151fd] to-[#4338ca]
                 text-[13px] font-black uppercase tracking-[0.15em] text-white
-                shadow-[inset_0_1px_1px_rgba(255,255,255,0.15),0_0_30px_rgba(220,38,38,0.25)]
+                shadow-[inset_0_1px_1px_rgba(255,255,255,0.15),0_0_30px_rgba(145,81,253,0.25)]
                 transition-all duration-500
-                hover:shadow-[inset_0_1px_1px_rgba(255,255,255,0.25),0_0_50px_rgba(220,38,38,0.4)]
+                hover:shadow-[inset_0_1px_1px_rgba(255,255,255,0.25),0_0_50px_rgba(145,81,253,0.4)]
                 disabled:cursor-not-allowed disabled:opacity-40
               "
             >
@@ -133,7 +130,7 @@ export default function PanelPage() {
         </div>
 
         <p className="mt-6 text-center text-[10px] font-medium uppercase tracking-[0.15em] text-white/20 sm:mt-8 sm:tracking-[0.2em]">
-          discord.gg/winstreak
+          discord.gg/eternal
         </p>
       </div>
     </div>
