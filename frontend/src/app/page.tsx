@@ -14,7 +14,7 @@ const TIERS: readonly { id: string; title: string; price: string; popular?: bool
 const FAQS = [
   {
     q: "Why should I prefer WS?",
-    a: "WINSTREAK delivers premium color aimbot technology with humanized mouse movement, months of internal testing, and automated delivery. Our customers get stable performance, responsive support, and a product built for long-term reliability.",
+    a: "ETERNAL delivers premium color aimbot technology with humanized mouse movement, months of internal testing, and automated delivery. Our customers get stable performance, responsive support, and a product built for long-term reliability.",
   },
   {
     q: "How do you stay undetected?",
@@ -22,7 +22,7 @@ const FAQS = [
   },
   {
     q: "How do I contact support?",
-    a: "Open a ticket on our Discord server at discord.gg/winstreakers. Our team responds quickly to purchase questions, setup help, and account support.",
+    a: "Open a ticket on our Discord server at discord.gg/eternal. Our team responds quickly to purchase questions, setup help, and account support.",
   },
 ] as const;
 
@@ -50,7 +50,7 @@ function MiniToggle({ label, on }: { label: string; on: boolean }) {
   return (
     <div className="flex items-center justify-between py-[3px]">
       <span className="text-[6px] font-semibold uppercase tracking-[0.1em] text-white/35 sm:text-[7px]">{label}</span>
-      <div className={`h-[8px] w-[16px] rounded-full ${on ? "bg-gradient-to-r from-red-700 to-red-500 shadow-[0_0_4px_rgba(220,38,38,0.4)]" : "bg-white/[0.06]"}`}>
+      <div className={`h-[8px] w-[16px] rounded-full ${on ? "bg-gradient-to-r from-[#6366f1] to-[#e040ff] shadow-[0_0_4px_rgba(145,81,253,0.4)]" : "bg-white/[0.06]"}`}>
         <div className={`h-[6px] w-[6px] translate-y-[1px] rounded-full transition-all ${on ? "translate-x-[9px] bg-white" : "translate-x-[1px] bg-white/30"}`} />
       </div>
     </div>
@@ -63,7 +63,7 @@ function MiniSlider({ label, pct }: { label: string; pct: string }) {
       <span className="text-[6px] font-medium text-white/35 sm:text-[7px]">{label}</span>
       <div className="h-[2px] flex-1 max-w-[60px] rounded-full bg-white/[0.06] sm:max-w-[70px]">
         <div
-          className="h-full rounded-full bg-gradient-to-r from-red-700 to-red-500 shadow-[0_0_4px_rgba(220,38,38,0.2)]"
+          className="h-full rounded-full bg-gradient-to-r from-[#6366f1] to-[#e040ff] shadow-[0_0_4px_rgba(145,81,253,0.2)]"
           style={{ width: pct }}
         />
       </div>
@@ -90,7 +90,7 @@ function MiniDashboard() {
             key={t}
             className={`flex-1 rounded py-[2px] text-center text-[5px] font-bold uppercase tracking-[0.1em] sm:text-[6px] ${
               i === 0
-                ? "bg-white/[0.06] text-white/80 shadow-[0_0_6px_rgba(220,38,38,0.08)]"
+                ? "bg-white/[0.06] text-white/80 shadow-[0_0_6px_rgba(145,81,253,0.08)]"
                 : "text-white/20"
             }`}
           >
@@ -112,11 +112,11 @@ function MiniDashboard() {
 function HoloCard() {
   return (
     <div className="group relative">
-      <div className="absolute -inset-px rounded-2xl bg-gradient-to-b from-red-600/20 via-transparent to-transparent opacity-0 blur-sm transition-opacity duration-700 group-hover:opacity-100" />
+      <div className="absolute -inset-px rounded-2xl bg-gradient-to-b from-[#9151fd]/20 via-transparent to-transparent opacity-0 blur-sm transition-opacity duration-700 group-hover:opacity-100" />
 
       <div className={`${GLASS} relative overflow-hidden shadow-[0_30px_80px_rgba(0,0,0,0.6)]`}>
-        <div className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-red-600/10 blur-[60px]" />
-        <div className="pointer-events-none absolute -bottom-6 -left-6 h-32 w-32 rounded-full bg-red-700/8 blur-[50px]" />
+        <div className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-[#9151fd]/10 blur-[60px]" />
+        <div className="pointer-events-none absolute -bottom-6 -left-6 h-32 w-32 rounded-full bg-[#6366f1]/8 blur-[50px]" />
 
         <div className="relative aspect-[16/10] w-full overflow-hidden">
           <div
@@ -126,7 +126,7 @@ function HoloCard() {
                 "linear-gradient(145deg, #080808 0%, #150808 30%, #200a0a 55%, #0c0c0c 100%)",
             }}
           />
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_65%_45%,rgba(220,38,38,0.35),transparent_70%)]" />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_65%_45%,rgba(145,81,253,0.35),transparent_70%)]" />
           <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent" />
 
           <div className="absolute inset-0 flex items-center justify-center px-4 py-3">
@@ -134,7 +134,7 @@ function HoloCard() {
           </div>
 
           <div className="absolute bottom-3 right-3 flex items-center gap-1.5">
-            <span className="inline-block h-1 w-1 rounded-full bg-red-500 shadow-[0_0_4px_rgba(220,38,38,0.9)]" />
+            <span className="inline-block h-1 w-1 rounded-full bg-[#e040ff] shadow-[0_0_4px_rgba(145,81,253,0.9)]" />
             <span className="text-[8px] font-semibold uppercase tracking-[0.2em] text-white/25">
               Live Preview
             </span>
@@ -155,7 +155,7 @@ function HoloCard() {
           </div>
 
           <div className="flex items-center gap-4">
-            <span className="text-xs font-bold uppercase tracking-widest text-red-500">
+            <span className="text-xs font-bold uppercase tracking-widest text-[#e040ff]">
               Price:
             </span>
             <span className="text-2xl font-black tracking-tight text-white">
@@ -167,7 +167,7 @@ function HoloCard() {
             href={DISCORD_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="block w-full rounded-xl border border-white/10 bg-white/[0.03] py-3 text-center text-xs font-bold uppercase tracking-[0.2em] text-white/90 backdrop-blur-sm transition-all duration-500 hover:-translate-y-0.5 hover:border-red-500/40 hover:bg-red-600/10 hover:text-white hover:shadow-[0_0_30px_rgba(220,38,38,0.15)]"
+            className="block w-full rounded-xl border border-white/10 bg-white/[0.03] py-3 text-center text-xs font-bold uppercase tracking-[0.2em] text-white/90 backdrop-blur-sm transition-all duration-500 hover:-translate-y-0.5 hover:border-[#e040ff]/40 hover:bg-[#9151fd]/10 hover:text-white hover:shadow-[0_0_30px_rgba(145,81,253,0.15)]"
           >
             Purchase
           </a>
@@ -189,13 +189,13 @@ function TierCard({
   return (
     <div className="group relative">
       {popular && (
-        <div className="absolute -inset-px z-0 rounded-2xl bg-gradient-to-b from-red-600/30 via-red-600/5 to-transparent" />
+        <div className="absolute -inset-px z-0 rounded-2xl bg-gradient-to-b from-[#9151fd]/30 via-[#9151fd]/5 to-transparent" />
       )}
       <div
-        className={`${GLASS} relative z-10 flex flex-col overflow-hidden shadow-[0_25px_70px_rgba(0,0,0,0.55)] transition-all duration-500 hover:-translate-y-1 hover:border-red-500/30 hover:shadow-[0_0_50px_rgba(220,38,38,0.12)]`}
+        className={`${GLASS} relative z-10 flex flex-col overflow-hidden shadow-[0_25px_70px_rgba(0,0,0,0.55)] transition-all duration-500 hover:-translate-y-1 hover:border-[#e040ff]/30 hover:shadow-[0_0_50px_rgba(145,81,253,0.12)]`}
       >
         {popular && (
-          <div className="absolute right-4 top-4 z-20 rounded-full bg-red-600/90 px-3 py-0.5 text-[9px] font-bold uppercase tracking-widest text-white shadow-[0_0_16px_rgba(220,38,38,0.5)]">
+          <div className="absolute right-4 top-4 z-20 rounded-full bg-[#9151fd]/90 px-3 py-0.5 text-[9px] font-bold uppercase tracking-widest text-white shadow-[0_0_16px_rgba(145,81,253,0.5)]">
             Popular
           </div>
         )}
@@ -212,7 +212,7 @@ function TierCard({
           <div
             className="absolute inset-0"
             style={{
-              background: `radial-gradient(ellipse 55% 50% at 60% 50%, rgba(220,38,38,${popular ? "0.3" : "0.15"}), transparent 70%)`,
+              background: `radial-gradient(ellipse 55% 50% at 60% 50%, rgba(145,81,253,${popular ? "0.3" : "0.15"}), transparent 70%)`,
             }}
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
@@ -239,7 +239,7 @@ function TierCard({
 
           <div className="mt-5 flex items-center justify-between">
             <p className="text-xs font-bold uppercase tracking-widest">
-              <span className="text-red-500">Price: </span>
+              <span className="text-[#e040ff]">Price: </span>
               <span className="text-lg font-black text-white">{price}</span>
             </p>
             <Badge />
@@ -249,7 +249,7 @@ function TierCard({
             href={DISCORD_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-5 block w-full rounded-xl border border-white/10 bg-white/[0.03] py-3 text-center text-xs font-bold uppercase tracking-[0.2em] text-white/90 backdrop-blur-sm transition-all duration-500 hover:-translate-y-0.5 hover:border-red-500/40 hover:bg-red-600/10 hover:text-white hover:shadow-[0_0_30px_rgba(220,38,38,0.15)]"
+            className="mt-5 block w-full rounded-xl border border-white/10 bg-white/[0.03] py-3 text-center text-xs font-bold uppercase tracking-[0.2em] text-white/90 backdrop-blur-sm transition-all duration-500 hover:-translate-y-0.5 hover:border-[#e040ff]/40 hover:bg-[#9151fd]/10 hover:text-white hover:shadow-[0_0_30px_rgba(145,81,253,0.15)]"
           >
             Purchase
           </a>
@@ -264,16 +264,16 @@ export default function Home() {
   const [faq, setFaq] = useState<number | null>(0);
 
   return (
-    <div className="relative min-h-screen bg-[#050505] text-white selection:bg-red-600/30">
+    <div className="relative min-h-screen bg-[#050505] text-white selection:bg-[#9151fd]/30">
       {/* ── global atmospheric layers ── */}
       <div className="pointer-events-none fixed inset-0 z-0">
         {/* grid */}
         <div className={`absolute inset-0 ${GRID_BG}`} />
 
         {/* blurred red orbs */}
-        <div className="absolute -right-40 -top-40 h-[700px] w-[700px] rounded-full bg-red-700/[0.07] blur-[140px]" />
-        <div className="absolute -bottom-60 -left-40 h-[600px] w-[600px] rounded-full bg-red-800/[0.06] blur-[120px]" />
-        <div className="absolute left-1/2 top-1/3 h-[400px] w-[400px] -translate-x-1/2 rounded-full bg-red-600/[0.04] blur-[100px]" />
+        <div className="absolute -right-40 -top-40 h-[700px] w-[700px] rounded-full bg-[#6366f1]/[0.07] blur-[140px]" />
+        <div className="absolute -bottom-60 -left-40 h-[600px] w-[600px] rounded-full bg-[#4338ca]/[0.06] blur-[120px]" />
+        <div className="absolute left-1/2 top-1/3 h-[400px] w-[400px] -translate-x-1/2 rounded-full bg-[#9151fd]/[0.04] blur-[100px]" />
 
         {/* grain overlay */}
         <div
@@ -289,8 +289,8 @@ export default function Home() {
 
       {/* ── notification bar ── */}
       {banner && (
-        <div className="relative z-20 flex items-center justify-center gap-2.5 border-b border-red-900/30 bg-gradient-to-r from-red-950/60 via-red-900/40 to-red-950/60 px-4 py-2.5 text-center backdrop-blur-md">
-          <span className="inline-block h-1.5 w-1.5 animate-pulse rounded-full bg-red-500 shadow-[0_0_8px_rgba(220,38,38,0.8)]" />
+        <div className="relative z-20 flex items-center justify-center gap-2.5 border-b border-[#2e1065]/30 bg-gradient-to-r from-[#1a1033]/60 via-[#2e1065]/40 to-[#1a1033]/60 px-4 py-2.5 text-center backdrop-blur-md">
+          <span className="inline-block h-1.5 w-1.5 animate-pulse rounded-full bg-[#e040ff] shadow-[0_0_8px_rgba(145,81,253,0.8)]" />
           <p className="text-[11px] font-medium tracking-wide text-white/80 sm:text-xs">
             Best price, quality and automated delivery. What are you waiting for?
           </p>
@@ -309,10 +309,9 @@ export default function Home() {
       <header className="sticky top-0 z-50 border-b border-white/[0.04] bg-[#050505]/60 backdrop-blur-2xl">
         <nav className="relative mx-auto flex max-w-7xl items-center justify-between px-5 py-4 md:px-8">
           <a href="#" className="relative z-10 shrink-0 text-lg font-black tracking-tight md:text-xl">
-            <span className="bg-gradient-to-r from-red-500 to-red-700 bg-clip-text text-transparent">
-              WIN
+            <span className="bg-gradient-to-r from-[#e040ff] to-[#5555ff] bg-clip-text text-transparent">
+              ETERNAL
             </span>
-            <span className="text-white">STREAK</span>
           </a>
 
           <div className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center rounded-full border border-white/[0.06] bg-white/[0.02] p-1 backdrop-blur-xl">
@@ -335,7 +334,7 @@ export default function Home() {
             href={DISCORD_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="relative z-10 shrink-0 rounded-full border border-red-600/50 bg-red-600/[0.06] px-5 py-2 text-[10px] font-bold uppercase tracking-widest text-white/90 backdrop-blur-sm transition-all duration-500 hover:border-red-500/80 hover:bg-red-600/15 hover:shadow-[0_0_30px_rgba(220,38,38,0.25)] md:text-xs"
+            className="relative z-10 shrink-0 rounded-full border border-[#9151fd]/50 bg-[#9151fd]/[0.06] px-5 py-2 text-[10px] font-bold uppercase tracking-widest text-white/90 backdrop-blur-sm transition-all duration-500 hover:border-[#e040ff]/80 hover:bg-[#9151fd]/15 hover:shadow-[0_0_30px_rgba(145,81,253,0.25)] md:text-xs"
           >
             Join Discord
           </a>
@@ -345,8 +344,8 @@ export default function Home() {
       {/* ── hero ── */}
       <section className="relative z-10 overflow-hidden">
         {/* hero-specific glow */}
-        <div className="pointer-events-none absolute right-0 top-0 h-[600px] w-[600px] bg-red-600/[0.06] blur-[150px]" />
-        <div className="pointer-events-none absolute -left-40 bottom-0 h-[500px] w-[500px] bg-red-700/[0.04] blur-[120px]" />
+        <div className="pointer-events-none absolute right-0 top-0 h-[600px] w-[600px] bg-[#9151fd]/[0.06] blur-[150px]" />
+        <div className="pointer-events-none absolute -left-40 bottom-0 h-[500px] w-[500px] bg-[#6366f1]/[0.04] blur-[120px]" />
 
         <div className="relative mx-auto grid max-w-7xl gap-10 px-5 py-20 md:grid-cols-2 md:items-center md:gap-16 md:px-8 md:py-32 lg:py-36">
           {/* left: floating holo card */}
@@ -377,7 +376,7 @@ export default function Home() {
                 Purchase
               </span>
               <br />
-              <span className="bg-gradient-to-r from-red-500 via-red-600 to-red-500 bg-clip-text text-transparent drop-shadow-[0_0_30px_rgba(220,38,38,0.4)]">
+              <span className="bg-gradient-to-r from-[#e040ff] via-[#9151fd] to-[#5555ff] bg-clip-text text-transparent drop-shadow-[0_0_30px_rgba(145,81,253,0.4)]">
                 VALORANT
               </span>
               <br />
@@ -386,7 +385,7 @@ export default function Home() {
               </span>
               <br />
               <span className="whitespace-nowrap">
-                <span className="bg-gradient-to-r from-red-500 via-red-600 to-red-500 bg-clip-text text-transparent drop-shadow-[0_0_30px_rgba(220,38,38,0.4)]">
+                <span className="bg-gradient-to-r from-[#e040ff] via-[#9151fd] to-[#5555ff] bg-clip-text text-transparent drop-shadow-[0_0_30px_rgba(145,81,253,0.4)]">
                   best prices
                 </span>
                 <span className="bg-gradient-to-b from-white/70 to-neutral-600 bg-clip-text text-transparent">
@@ -405,7 +404,7 @@ export default function Home() {
               href={DISCORD_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="group relative inline-flex items-center gap-2 overflow-hidden rounded-xl bg-gradient-to-b from-red-600 to-red-800 px-8 py-3.5 text-sm font-black uppercase tracking-widest text-white shadow-[inset_0_1px_1px_rgba(255,255,255,0.2),0_0_40px_rgba(220,38,38,0.3)] transition-all duration-500 hover:shadow-[inset_0_1px_1px_rgba(255,255,255,0.3),0_0_60px_rgba(220,38,38,0.5)]"
+              className="group relative inline-flex items-center gap-2 overflow-hidden rounded-xl bg-gradient-to-b from-[#9151fd] to-[#4338ca] px-8 py-3.5 text-sm font-black uppercase tracking-widest text-white shadow-[inset_0_1px_1px_rgba(255,255,255,0.2),0_0_40px_rgba(145,81,253,0.3)] transition-all duration-500 hover:shadow-[inset_0_1px_1px_rgba(255,255,255,0.3),0_0_60px_rgba(145,81,253,0.5)]"
             >
               <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-transparent via-white/5 to-white/10 opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
               <span className="relative">Buy Now!</span>
@@ -419,13 +418,13 @@ export default function Home() {
         <div className="mx-auto max-w-5xl px-5 py-6">
           <div className="mb-8 text-center">
             <div className="flex items-center justify-center">
-              <span className="h-[1px] w-12 bg-gradient-to-r from-transparent to-red-600/40" />
+              <span className="h-[1px] w-12 bg-gradient-to-r from-transparent to-[#9151fd]/40" />
               <span className="text-[10px] sm:text-xs font-bold tracking-[0.3em] text-neutral-400 uppercase mx-4">
-                WINSTREAK.DEV
+                ETERNAL.DEV
               </span>
-              <span className="h-[1px] w-12 bg-gradient-to-l from-transparent to-red-600/40" />
+              <span className="h-[1px] w-12 bg-gradient-to-l from-transparent to-[#9151fd]/40" />
             </div>
-            <h2 className="mt-2 text-3xl md:text-5xl font-black uppercase tracking-tight text-transparent bg-clip-text bg-gradient-to-b from-red-500 to-red-900">
+            <h2 className="mt-2 text-3xl md:text-5xl font-black uppercase tracking-tight text-transparent bg-clip-text bg-gradient-to-b from-[#e040ff] to-[#2e1065]">
               Payment Methods
             </h2>
           </div>
@@ -433,7 +432,7 @@ export default function Home() {
           {PAYMENTS.map((m) => (
             <div
               key={m}
-              className="cursor-pointer select-none rounded-lg border border-white/10 bg-white/[0.02] px-5 py-2.5 text-[10px] font-bold uppercase tracking-[0.25em] text-white/50 backdrop-blur-xl transition-colors duration-300 hover:border-[#dc2626] hover:text-white/80 md:text-xs"
+              className="cursor-pointer select-none rounded-lg border border-white/10 bg-white/[0.02] px-5 py-2.5 text-[10px] font-bold uppercase tracking-[0.25em] text-white/50 backdrop-blur-xl transition-colors duration-300 hover:border-[#9151fd] hover:text-white/80 md:text-xs"
             >
               {m}
             </div>
@@ -445,18 +444,18 @@ export default function Home() {
       {/* ── pricing ── */}
       <section id="pricing" className="relative z-10 px-5 py-24 md:px-8 md:py-32">
         {/* section glow */}
-        <div className="pointer-events-none absolute left-1/2 top-0 h-[500px] w-[500px] -translate-x-1/2 rounded-full bg-red-700/[0.05] blur-[140px]" />
+        <div className="pointer-events-none absolute left-1/2 top-0 h-[500px] w-[500px] -translate-x-1/2 rounded-full bg-[#6366f1]/[0.05] blur-[140px]" />
 
         <div className="relative mx-auto max-w-7xl">
           <div className="mb-16 text-center">
             <div className="mb-4 flex items-center justify-center gap-5">
-              <span className="h-px w-20 bg-gradient-to-r from-transparent to-red-600/40" />
+              <span className="h-px w-20 bg-gradient-to-r from-transparent to-[#9151fd]/40" />
               <span className="text-[10px] font-bold uppercase tracking-[0.4em] text-white/60">
-                Winstreak.dev
+                Eternal.dev
               </span>
-              <span className="h-px w-20 bg-gradient-to-l from-transparent to-red-600/40" />
+              <span className="h-px w-20 bg-gradient-to-l from-transparent to-[#9151fd]/40" />
             </div>
-            <h2 className="bg-gradient-to-b from-red-500 to-red-800 bg-clip-text text-4xl font-black uppercase tracking-wide text-transparent md:text-5xl lg:text-6xl">
+            <h2 className="bg-gradient-to-b from-[#e040ff] to-[#4338ca] bg-clip-text text-4xl font-black uppercase tracking-wide text-transparent md:text-5xl lg:text-6xl">
               Color Aimbot
             </h2>
           </div>
@@ -501,7 +500,7 @@ export default function Home() {
               return (
                 <div
                   key={item.q}
-                  className={`${GLASS} overflow-hidden transition-all duration-500 ${open ? "border-white/[0.08] shadow-[0_0_30px_rgba(220,38,38,0.06)]" : ""}`}
+                  className={`${GLASS} overflow-hidden transition-all duration-500 ${open ? "border-white/[0.08] shadow-[0_0_30px_rgba(145,81,253,0.06)]" : ""}`}
                 >
                   <button
                     type="button"
@@ -509,7 +508,7 @@ export default function Home() {
                     className="flex w-full items-center gap-3 px-5 py-5 text-left transition-colors hover:bg-white/[0.01]"
                   >
                     <ChevronRight
-                      className={`h-4 w-4 shrink-0 text-red-500/60 transition-transform duration-300 ${open ? "rotate-90" : ""}`}
+                      className={`h-4 w-4 shrink-0 text-[#e040ff]/60 transition-transform duration-300 ${open ? "rotate-90" : ""}`}
                     />
                     <span className="text-sm font-semibold tracking-wide text-white/85">
                       {item.q}
@@ -536,13 +535,12 @@ export default function Home() {
         <div className="mx-auto flex max-w-7xl flex-col gap-10 md:flex-row md:items-start md:justify-between">
           <div>
             <p className="text-xl font-black tracking-tight">
-              <span className="bg-gradient-to-r from-red-500 to-red-700 bg-clip-text text-transparent">
-                WIN
+              <span className="bg-gradient-to-r from-[#e040ff] to-[#5555ff] bg-clip-text text-transparent">
+                ETERNAL
               </span>
-              <span className="text-white">STREAK</span>
             </p>
             <p className="mt-4 text-[10px] font-semibold uppercase tracking-[0.2em] text-white/30">
-              © 2025–2026 Winstreak.dev — All Rights Reserved
+              © 2025–2026 Eternal.dev — All Rights Reserved
             </p>
             <p className="mt-2 max-w-sm text-[10px] leading-relaxed text-white/25">
               For any issues / complaints please contact us at{" "}
@@ -550,9 +548,9 @@ export default function Home() {
                 href={DISCORD_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-white/40 underline decoration-white/10 underline-offset-2 transition-colors hover:text-red-500"
+                className="text-white/40 underline decoration-white/10 underline-offset-2 transition-colors hover:text-[#e040ff]"
               >
-                discord.gg/winstreakers
+                discord.gg/eternal
               </a>
             </p>
           </div>
@@ -562,7 +560,7 @@ export default function Home() {
               href={DISCORD_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className={`${GLASS} rounded-full px-7 py-2.5 text-xs font-bold uppercase tracking-widest text-white/80 transition-all duration-500 hover:border-red-500/40 hover:text-white hover:shadow-[0_0_25px_rgba(220,38,38,0.12)]`}
+              className={`${GLASS} rounded-full px-7 py-2.5 text-xs font-bold uppercase tracking-widest text-white/80 transition-all duration-500 hover:border-[#e040ff]/40 hover:text-white hover:shadow-[0_0_25px_rgba(145,81,253,0.12)]`}
             >
               Support
             </a>
@@ -570,10 +568,10 @@ export default function Home() {
               href={DISCORD_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-2 text-sm font-semibold text-white/50 transition-colors duration-300 hover:text-red-500"
+              className="flex items-center gap-2 text-sm font-semibold text-white/50 transition-colors duration-300 hover:text-[#e040ff]"
             >
-              .gg/winstreakers
-              <Heart className="h-4 w-4 fill-red-600 text-red-600" />
+              .gg/eternal
+              <Heart className="h-4 w-4 fill-[#9151fd] text-[#9151fd]" />
             </a>
           </div>
         </div>
